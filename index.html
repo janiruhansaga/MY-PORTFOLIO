@@ -9,6 +9,173 @@
         content="Portfolio of Janiru Hansaga — Creative developer engineering cinematic web applications, dynamic interactions, and high-performance digital products.">
     <link rel="icon" type="image/x-icon" href="favicon.png">
 
+    <!-- Critical Dark Background & Self-Contained Intro Overlay Styles -->
+    <style>
+        /* ==========================================================================
+           CINEMATIC BRAND INTRO OVERLAY SYSTEM — JANIRU (CRITICAL INLINE CSS)
+           ========================================================================== */
+        html, body {
+            background-color: #000000 !important;
+            background: #000000 !important;
+            color: #ffffff !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        html.intro-locked,
+        body.intro-locked {
+            overflow: hidden !important;
+            height: 100vh !important;
+            touch-action: none;
+            background-color: #000000 !important;
+            background: #000000 !important;
+        }
+
+        body.intro-locked #global-nav,
+        body.intro-locked .music-btn-fixed,
+        body.intro-locked .custom-cursor {
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
+        }
+
+        .brand-intro-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99999999;
+            background-color: #000000;
+            background: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            pointer-events: all;
+            isolation: isolate;
+            will-change: opacity, transform, filter;
+            transition: opacity 0.5s ease;
+        }
+
+        .brand-intro-overlay.intro-hidden,
+        #brand-intro-overlay.intro-hidden {
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
+        }
+
+        .intro-bg-darkness {
+            position: absolute;
+            inset: 0;
+            background: #000000;
+            z-index: 1;
+        }
+
+        .intro-crimson-aura {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.6);
+            width: min(750px, 92vw);
+            height: min(350px, 55vh);
+            background: radial-gradient(
+                ellipse at center,
+                rgba(229, 9, 20, 0.55) 0%,
+                rgba(140, 0, 10, 0.22) 40%,
+                rgba(20, 0, 5, 0.04) 75%,
+                transparent 100%
+            );
+            border-radius: 50%;
+            filter: blur(55px);
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        .intro-grain-layer {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+            background-size: 16px 16px;
+            opacity: 0.35;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .intro-brand-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            isolation: isolate;
+            transform-origin: center center;
+            will-change: transform, opacity, filter;
+        }
+
+        .intro-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', 'Space Grotesk', 'Rajdhani', sans-serif;
+            font-size: clamp(2.8rem, 12vw, 8rem);
+            font-weight: 900;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            line-height: 1;
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.14em;
+            user-select: none;
+            position: relative;
+            text-shadow: 
+                0 0 35px rgba(255, 255, 255, 0.3),
+                0 0 75px rgba(229, 9, 20, 0.5);
+        }
+
+        .intro-letter {
+            display: inline-block;
+            opacity: 0;
+            transform: scale(1.08) translateZ(0);
+            filter: blur(10px);
+            will-change: transform, opacity, filter;
+        }
+
+        .intro-light-sweep-wrapper {
+            position: absolute;
+            inset: -20px -50px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 12;
+            mix-blend-mode: screen;
+        }
+
+        .intro-light-sweep-bar {
+            position: absolute;
+            top: -50%;
+            left: -40%;
+            width: 35%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.05) 20%,
+                rgba(255, 255, 255, 0.9) 50%,
+                rgba(255, 255, 255, 0.05) 80%,
+                transparent 100%
+            );
+            transform: skewX(-25deg);
+            opacity: 0;
+            filter: blur(3px);
+            will-change: transform, opacity;
+        }
+    </style>
+
     <!-- Google Fonts & FontAwesome -->
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
@@ -24,6 +191,27 @@
 </head>
 
 <body>
+
+    <!-- 00 CINEMATIC BRAND INTRO OVERLAY -->
+    <div id="brand-intro-overlay" class="brand-intro-overlay" role="dialog" aria-label="JANIRU Brand Intro">
+        <div class="intro-bg-darkness"></div>
+        <div class="intro-crimson-aura"></div>
+        <div class="intro-grain-layer"></div>
+
+        <div class="intro-brand-container">
+            <h1 class="intro-logo" aria-label="JANIRU">
+                <span class="intro-letter">J</span>
+                <span class="intro-letter">A</span>
+                <span class="intro-letter">N</span>
+                <span class="intro-letter">I</span>
+                <span class="intro-letter">R</span>
+                <span class="intro-letter">U</span>
+            </h1>
+            <div class="intro-light-sweep-wrapper">
+                <div class="intro-light-sweep-bar"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Custom Desktop Cursor -->
     <div class="custom-cursor" id="custom-cursor">
@@ -383,6 +571,7 @@
 
         <script src="music.js"></script>
         <script src="hero-animation.js"></script>
+        <script src="brand-intro.js"></script>
     </main>
 
     <script src="components.js"></script>

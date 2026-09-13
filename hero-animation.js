@@ -48,8 +48,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (rect.width === 0 || rect.height === 0) return;
 
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
+            const targetW = Math.round(rect.width * dpr);
+            const targetH = Math.round(rect.height * dpr);
+
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+            }
 
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             if (lastDrawnIndex >= 0) {
@@ -84,6 +89,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (canvasWidth === 0 || canvasHeight === 0) return;
 
+            const dpr = window.devicePixelRatio || 1;
+            const targetW = Math.round(canvasWidth * dpr);
+            const targetH = Math.round(canvasHeight * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
             ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
             // Cover scaling math
@@ -110,14 +124,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Scroll-synced cinematic typography scene animator
         function updateCinematicScenes(progress) {
-            // Initial Hero CTA Card (fades out from progress 0.06 to 0.16)
+            // Seamless exit fade into next section
+            if (canvas) {
+                if (progress > 0.88) {
+                    const exitT = Math.min(1, (progress - 0.88) / 0.10);
+                    canvas.style.opacity = (1 - exitT).toFixed(3);
+                } else {
+                    canvas.style.opacity = "1";
+                }
+            }
+
+            // Scroll indicator fade
+            const scrollIndicator = document.querySelector(".scroll-indicator");
+            if (scrollIndicator) {
+                if (progress > 0.04) {
+                    scrollIndicator.style.opacity = "0";
+                    scrollIndicator.style.pointerEvents = "none";
+                } else {
+                    scrollIndicator.style.opacity = "1";
+                    scrollIndicator.style.pointerEvents = "auto";
+                }
+                scrollIndicator.style.transition = "opacity 0.3s ease";
+            }
+
+            // Initial Hero CTA Card (fades out from progress 0.05 to 0.15)
             if (heroTextContent) {
-                if (progress < 0.06) {
+                if (progress < 0.05) {
                     heroTextContent.style.opacity = "1";
                     heroTextContent.style.transform = "translateY(0px)";
                     heroTextContent.style.pointerEvents = "auto";
-                } else if (progress >= 0.06 && progress <= 0.16) {
-                    const t = (progress - 0.06) / (0.16 - 0.06);
+                } else if (progress >= 0.05 && progress <= 0.15) {
+                    const t = (progress - 0.05) / 0.10;
                     heroTextContent.style.opacity = (1 - t).toFixed(3);
                     heroTextContent.style.transform = `translateY(${-t * 40}px)`;
                     heroTextContent.style.pointerEvents = "none";
@@ -140,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ? "translate(-50%, -50%) translateY(30px)" 
                         : "translateY(30px)";
                     el.style.filter = "blur(6px)";
+                    el.style.pointerEvents = "none";
                     if (lineEl) lineEl.style.width = "0px";
                     return;
                 }
@@ -183,11 +221,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             // Sync 5 scenes with visual frame milestones
-            animateScene("scene-1", 0.02, 0.20, false);
-            animateScene("scene-2", 0.20, 0.40, false);
-            animateScene("scene-3", 0.40, 0.60, false);
-            animateScene("scene-4", 0.60, 0.80, false);
-            animateScene("scene-5", 0.80, 0.98, true);
+            animateScene("scene-1", 0.05, 0.22, false);
+            animateScene("scene-2", 0.23, 0.42, false);
+            animateScene("scene-3", 0.43, 0.62, false);
+            animateScene("scene-4", 0.63, 0.82, false);
+            animateScene("scene-5", 0.83, 0.98, true);
         }
 
         // Initialize Canvas & Preload
@@ -197,17 +235,26 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCinematicScenes(0);
 
         // GSAP ScrollTrigger Pinned Frame Sequence
-        if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        let heroScrollTrigger = null;
+
+        function initHeroScrollTrigger() {
+            if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
             gsap.registerPlugin(ScrollTrigger);
 
-            // SINGLE Controlled ScrollTrigger for Hero Canvas Pinning & Progress
-            ScrollTrigger.create({
+            if (heroScrollTrigger) {
+                heroScrollTrigger.kill();
+            }
+
+            // Controlled ScrollTrigger for Hero Canvas Pinning & Progress
+            heroScrollTrigger = ScrollTrigger.create({
+                id: "hero-scroll-pin",
                 trigger: container,
                 pin: pinnedViewport,
                 start: "top top",
                 end: () => "+=" + Math.max(2500, window.innerHeight * 3),
                 scrub: true,
                 pinSpacing: true,
+                anticipatePin: 1,
                 onUpdate: (self) => {
                     const progress = self.progress; // 0.0 to 1.0
                     const frameIndex = Math.round(progress * (TOTAL_FRAMES - 1));
@@ -228,11 +275,34 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
+        initHeroScrollTrigger();
+
+        // Listen for brand intro finish to refresh calculations
+        window.addEventListener("janiru:intro-complete", () => {
+            setTimeout(() => {
+                resizeCanvas();
+                initHeroScrollTrigger();
+                if (typeof ScrollTrigger !== "undefined") {
+                    ScrollTrigger.refresh(true);
+                }
+            }, 50);
+        });
+
+        // Window resize and full load handlers
         window.addEventListener("resize", () => {
             resizeCanvas();
             if (typeof ScrollTrigger !== "undefined") {
                 ScrollTrigger.refresh();
             }
+        });
+
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                resizeCanvas();
+                if (typeof ScrollTrigger !== "undefined") {
+                    ScrollTrigger.refresh(true);
+                }
+            }, 100);
         });
     }
 

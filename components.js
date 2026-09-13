@@ -1,6 +1,6 @@
 const navbarHTML = `
     <nav id="global-nav">
-        <a href="index.html" class="logo cursor-hover-trigger" data-cursor="JANIRU">JANIRU HANSAGA</a>
+        <a href="index.html" class="logo cursor-hover-trigger" data-cursor="JANIRU" onclick="if(typeof window.playJaniruIntro==='function'){window.playJaniruIntro();}">JANIRU HANSAGA</a>
         <ul class="nav-links" id="navLinks">
             <li><a href="index.html" class="cursor-hover-trigger" data-cursor="HOME">Home</a></li>
             <li><a href="index.html#about" class="cursor-hover-trigger" data-cursor="ABOUT">About</a></li>
