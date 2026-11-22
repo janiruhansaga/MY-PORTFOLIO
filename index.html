@@ -4,216 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Janiru Hansaga | Creative Developer & Digital Architect</title>
+    <title>Janiru Hansaga | Creative Developer &amp; Digital Architect</title>
     <meta name="description"
-        content="Portfolio of Janiru Hansaga — Creative developer engineering cinematic web applications, dynamic interactions, and high-performance digital products.">
+        content="Portfolio of Janiru Hansaga — Creative developer engineering refined web applications, intelligent AI tools, and high-performance digital products.">
     <link rel="icon" type="image/x-icon" href="favicon.png">
 
-    <!-- Critical Dark Background & Self-Contained Intro Overlay Styles -->
-    <style>
-        /* ==========================================================================
-           CINEMATIC BRAND INTRO OVERLAY SYSTEM — JANIRU (CRITICAL INLINE CSS)
-           ========================================================================== */
-        html, body {
-            background-color: #000000 !important;
-            background: #000000 !important;
-            color: #ffffff !important;
-            margin: 0;
-            padding: 0;
-        }
-
-        html.intro-locked,
-        body.intro-locked {
-            overflow: hidden !important;
-            height: 100vh !important;
-            touch-action: none;
-            background-color: #000000 !important;
-            background: #000000 !important;
-        }
-
-        body.intro-locked #global-nav,
-        body.intro-locked .music-btn-fixed,
-        body.intro-locked .custom-cursor {
-            display: none !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-            visibility: hidden !important;
-        }
-
-        .brand-intro-overlay {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 99999999;
-            background-color: #000000;
-            background: #000000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            pointer-events: all;
-            isolation: isolate;
-            will-change: opacity, transform, filter;
-            transition: opacity 0.5s ease;
-        }
-
-        .brand-intro-overlay.intro-hidden,
-        #brand-intro-overlay.intro-hidden {
-            display: none !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-            visibility: hidden !important;
-        }
-
-        .intro-bg-darkness {
-            position: absolute;
-            inset: 0;
-            background: #000000;
-            z-index: 1;
-        }
-
-        .intro-crimson-aura {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.6);
-            width: min(750px, 92vw);
-            height: min(350px, 55vh);
-            background: radial-gradient(
-                ellipse at center,
-                rgba(229, 9, 20, 0.55) 0%,
-                rgba(140, 0, 10, 0.22) 40%,
-                rgba(20, 0, 5, 0.04) 75%,
-                transparent 100%
-            );
-            border-radius: 50%;
-            filter: blur(55px);
-            z-index: 2;
-            opacity: 0;
-            pointer-events: none;
-            will-change: transform, opacity;
-        }
-
-        .intro-grain-layer {
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-            background-size: 16px 16px;
-            opacity: 0.35;
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        .intro-brand-container {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            isolation: isolate;
-            transform-origin: center center;
-            will-change: transform, opacity, filter;
-        }
-
-        .intro-logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Orbitron', 'Space Grotesk', 'Rajdhani', sans-serif;
-            font-size: clamp(2.8rem, 12vw, 8rem);
-            font-weight: 900;
-            color: #FFFFFF;
-            text-transform: uppercase;
-            line-height: 1;
-            margin: 0;
-            padding: 0;
-            letter-spacing: 0.14em;
-            user-select: none;
-            position: relative;
-            text-shadow: 
-                0 0 35px rgba(255, 255, 255, 0.3),
-                0 0 75px rgba(229, 9, 20, 0.5);
-        }
-
-        .intro-letter {
-            display: inline-block;
-            opacity: 0;
-            transform: scale(1.08) translateZ(0);
-            filter: blur(10px);
-            will-change: transform, opacity, filter;
-        }
-
-        .intro-light-sweep-wrapper {
-            position: absolute;
-            inset: -20px -50px;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 12;
-            mix-blend-mode: screen;
-        }
-
-        .intro-light-sweep-bar {
-            position: absolute;
-            top: -50%;
-            left: -40%;
-            width: 35%;
-            height: 200%;
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(255, 255, 255, 0.05) 20%,
-                rgba(255, 255, 255, 0.9) 50%,
-                rgba(255, 255, 255, 0.05) 80%,
-                transparent 100%
-            );
-            transform: skewX(-25deg);
-            opacity: 0;
-            filter: blur(3px);
-            will-change: transform, opacity;
-        }
-    </style>
-
-    <!-- Google Fonts & FontAwesome -->
+    <!-- Google Fonts (Inter) & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Core Stylesheet -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- GSAP & ScrollTrigger Animation Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 
 <body>
 
-    <!-- 00 CINEMATIC BRAND INTRO OVERLAY -->
-    <div id="brand-intro-overlay" class="brand-intro-overlay" role="dialog" aria-label="JANIRU Brand Intro">
-        <div class="intro-bg-darkness"></div>
-        <div class="intro-crimson-aura"></div>
-        <div class="intro-grain-layer"></div>
-
-        <div class="intro-brand-container">
-            <h1 class="intro-logo" aria-label="JANIRU">
-                <span class="intro-letter">J</span>
-                <span class="intro-letter">A</span>
-                <span class="intro-letter">N</span>
-                <span class="intro-letter">I</span>
-                <span class="intro-letter">R</span>
-                <span class="intro-letter">U</span>
-            </h1>
-            <div class="intro-light-sweep-wrapper">
-                <div class="intro-light-sweep-bar"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Custom Desktop Cursor -->
+    <!-- Subtle Custom Desktop Cursor -->
     <div class="custom-cursor" id="custom-cursor">
         <div class="cursor-dot"></div>
         <div class="cursor-ring"></div>
@@ -222,101 +32,100 @@
 
     <main id="main-content">
 
-        <!-- 01 HERO SECTION (Full-Screen Pinned Canvas Sequence) -->
-        <div class="hero-scroll-container" id="hero-scroll-track">
-            <header class="hero hero-sticky" id="hero-pinned-viewport">
-                <!-- Full-Screen Animated Canvas Layer -->
-                <div class="hero-canvas-background">
-                    <canvas id="hero-canvas"></canvas>
+        <!-- 01 TWO-COLUMN HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+                <div class="hero-grid">
+                    <!-- Left Column: Copy, CTAs & Highlights -->
+                    <div class="hero-left">
+                        <span class="hero-label">Creative Developer &amp; Digital Architect</span>
+                        <h1 class="hero-title">
+                            Hi, I&rsquo;m <span class="hero-accent">Janiru Hansaga.</span><br>
+                            Building Modern Digital Products.
+                        </h1>
+                        <p class="hero-desc">
+                            Engineering refined web applications, intelligent AI tools, and high-performance digital
+                            experiences at the intersection of clean technology and minimalist design.
+                        </p>
+
+                        <div class="hero-cta-group">
+                            <a href="#work" class="btn cursor-hover-trigger" data-cursor="EXPLORE">View Selected Work <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                            <a href="contact.html" class="btn btn-secondary cursor-hover-trigger" data-cursor="CONTACT">Get in
+                                Touch <i class="fa-solid fa-paper-plane"></i></a>
+                        </div>
+
+                        <div class="hero-highlights">
+                            <div class="hero-highlight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>3+ Years Experience</span>
+                            </div>
+                            <div class="hero-highlight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>20+ Digital Products</span>
+                            </div>
+                            <div class="hero-highlight-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>Web, AI &amp; Desktop Tools</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Existing Hero Portrait -->
+                    <div class="hero-right">
+                        <div class="hero-visual-stage">
+                            <img src="hero.png" alt="Janiru Hansaga — Creative Developer & Digital Architect"
+                                class="hero-portrait" width="812" height="980" loading="eager" decoding="async">
+                        </div>
+                    </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Dark Cinematic Overlay Gradient -->
-                <div class="hero-overlay"></div>
-
-                <!-- Hero Content (Initial Intro Card) -->
-                <div class="hero-content" id="hero-text-content">
-                    <span class="hero-label">CREATIVE DEVELOPER &amp; DIGITAL ARCHITECT</span>
-                    <h1 class="hero-title"><span class="typing"></span></h1>
-                    <p class="hero-desc">
-                        Engineering immersive web applications, dynamic interactions, and high-performance digital
-                        products at the intersection of technology and design.
+        <!-- 02 MY CREATIONS SECTION -->
+        <section class="creations-section" id="creations">
+            <div class="section-container">
+                <div class="creations-header">
+                    <span class="section-tag">Creative Portfolio</span>
+                    <h2 class="section-heading">My Creations</h2>
+                    <p class="creations-subtitle">
+                        A collection of ideas, experiments, and creative work brought to life through technology and imagination.
                     </p>
-                    <div class="hero-cta-group">
-                        <a href="#work" class="btn cursor-hover-trigger" data-cursor="EXPLORE">View Selected Work <i
-                                class="fa-solid fa-arrow-right-long"></i></a>
-                        <a href="#contact" class="btn btn-secondary cursor-hover-trigger" data-cursor="CONTACT">Get In
-                            Touch <i class="fa-solid fa-paper-plane"></i></a>
-                    </div>
                 </div>
 
-                <!-- Scroll-Synced Cinematic Typography Overlay Layer -->
-                <div class="cinematic-text-overlay" id="cinematic-text-overlay">
-                    <!-- Scene 01 -->
-                    <div class="cinematic-scene scene-1" id="scene-1">
-                        <span class="scene-label">DESIGN × CODE × TECHNOLOGY</span>
-                        <h2 class="scene-heading">CREATIVE<br>DEVELOPER</h2>
-                        <div class="scene-accent-line"></div>
-                        <span class="scene-subtext">JANIRU HANSAGA PORTFOLIO</span>
-                    </div>
+                <div class="creations-filters" id="creationsFilters" aria-label="Filter creations by category"></div>
+                <div class="creations-grid" id="creationsGrid"></div>
+            </div>
+        </section>
 
-                    <!-- Scene 02 -->
-                    <div class="cinematic-scene scene-2" id="scene-2">
-                        <span class="scene-label">CREATIVE DIRECTION</span>
-                        <h2 class="scene-heading">BUILDING<br>DIGITAL<br>EXPERIENCES.</h2>
-                        <div class="scene-accent-line"></div>
-                        <span class="scene-subtext">WEB • AI • 3D • INTERACTIVE</span>
-                    </div>
-
-                    <!-- Scene 03 -->
-                    <div class="cinematic-scene scene-3" id="scene-3">
-                        <span class="scene-label">FROM CONCEPT TO EXPERIENCE</span>
-                        <h2 class="scene-heading">TURNING<br>IDEAS<br>INTO REALITY.</h2>
-                        <div class="scene-accent-line"></div>
-                        <span class="scene-subtext">ENGINEERING MODERN WEB APPLICATIONS</span>
-                    </div>
-
-                    <!-- Scene 04 -->
-                    <div class="cinematic-scene scene-4" id="scene-4">
-                        <span class="scene-label">CREATIVE TECHNOLOGY</span>
-                        <h2 class="scene-heading">CODE.<br>CREATE.<br>INNOVATE.</h2>
-                        <div class="scene-accent-line"></div>
-                        <span class="scene-subtext">HIGH PERFORMANCE ARCHITECTURE</span>
-                    </div>
-
-                    <!-- Scene 05 -->
-                    <div class="cinematic-scene scene-5" id="scene-5">
-                        <span class="scene-label">PANTHER PORTFOLIO</span>
-                        <h2 class="scene-heading">WELCOME<br>TO MY<br>WORLD.</h2>
-                        <div class="scene-accent-line"></div>
-                        <span class="scene-subtext">EXPLORE SELECTED WORK</span>
-                    </div>
-                </div>
-
-                <!-- Scroll Down Indicator -->
-                <div class="scroll-indicator">
-                    <span>SCROLL TO EXPLORE</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </div>
-            </header>
-        </div>
-
-        <!-- 02 ABOUT SECTION -->
+        <!-- 03 ABOUT ME & LEADERSHIP SECTION -->
         <section class="about-section" id="about">
             <div class="section-container">
-                <span class="section-tag">01 / WHO I AM</span>
-                <h2 class="section-heading reveal-on-scroll">BRIDGING CODE &amp; ARTISTIC VISION</h2>
+                <span class="section-tag">Personal Introduction</span>
+                <h2 class="section-heading">About Me</h2>
 
                 <div class="about-grid">
-                    <div class="about-text-content reveal-on-scroll">
+                    <!-- Left Side: Existing Personal Portrait -->
+                    <div class="about-visual-box cursor-hover-trigger" data-cursor="JANIRU">
+                        <img src="my about.png" alt="Janiru Hansaga Portrait" class="about-img">
+                    </div>
+
+                    <!-- Right Side: Personal Introduction & Interests -->
+                    <div class="about-text-content">
                         <h3 class="about-statement">
-                            "I BUILD DIGITAL EXPERIENCES AT THE INTERSECTION OF <span>INTERACTION, DESIGN, AND ADVANCED
-                                TECHNOLOGY</span>."
+                            Blending <span>technology, artificial intelligence, and digital creativity</span> into meaningful digital experiences.
                         </h3>
                         <p class="about-paragraph">
-                            I am a Sri Lankan creative developer focused on engineering memorable, high-performance web
-                            applications. My work spans interactive canvas animations, modern dark-mode user interfaces,
-                            and scalable frontend architectures.
+                            I&rsquo;m passionate about technology, artificial intelligence, digital creativity, and building innovative solutions. I enjoy exploring emerging technologies, creating AI-powered content, and transforming creative ideas into practical digital experiences.
                         </p>
+
+                        <div class="about-interests">
+                            <span>Technology</span>
+                            <span>Artificial Intelligence</span>
+                            <span>Creative Media</span>
+                            <span>Digital Innovation</span>
+                        </div>
+
                         <div class="about-stats-grid">
                             <div class="stat-item cursor-hover-trigger" data-cursor="EXPERIENCE">
                                 <span class="stat-number">03+</span>
@@ -332,55 +141,88 @@
                             </div>
                         </div>
                     </div>
-                    <div class="about-visual-box reveal-on-scroll cursor-hover-trigger" data-cursor="CREATIVE">
-                        <img src="my about.png" alt="Janiru Hansaga Portrait" class="about-img">
-                        <div class="visual-glass-overlay"></div>
+                </div>
+
+                <!-- Leadership & Experience Subsection -->
+                <div class="leadership-subsection" id="leadership">
+                    <div class="leadership-header">
+                        <h3 class="leadership-title">Leadership &amp; Experience</h3>
+                    </div>
+
+                    <div class="leadership-grid">
+                        <!-- Position 01 -->
+                        <article class="leadership-card">
+                            <div class="leadership-main">
+                                <div class="leadership-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div class="leadership-meta">
+                                    <h4 class="leadership-role">IT Manager</h4>
+                                    <p class="leadership-org">Nalanda College Entrepreneur Society</p>
+                                </div>
+                            </div>
+                            <span class="leadership-term">2026/27</span>
+                        </article>
+
+                        <!-- Position 02 -->
+                        <article class="leadership-card">
+                            <div class="leadership-main">
+                                <div class="leadership-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                </div>
+                                <div class="leadership-meta">
+                                    <h4 class="leadership-role">Editor</h4>
+                                    <p class="leadership-org">Nalanda College Economics Society</p>
+                                </div>
+                            </div>
+                            <span class="leadership-term">2026/27</span>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 03 EXPERTISE / SKILLS SECTION (Editorial Numbered List) -->
+        <!-- 03 EXPERTISE / SKILLS SECTION -->
         <section class="expertise-section" id="expertise">
             <div class="section-container">
-                <span class="section-tag">02 / WHAT I DO</span>
-                <h2 class="section-heading reveal-on-scroll">CORE SPECIALIZATIONS</h2>
+                <span class="section-tag">02 / What I Do</span>
+                <h2 class="section-heading">Core Specializations</h2>
 
                 <div class="editorial-list">
-                    <div class="editorial-item reveal-on-scroll cursor-hover-trigger" data-cursor="DEVELOP">
+                    <div class="editorial-item cursor-hover-trigger" data-cursor="DEVELOP">
                         <span class="item-num">01</span>
                         <div class="item-details">
-                            <h3>WEB DEVELOPMENT &amp; ARCHITECTURE</h3>
+                            <h3>Web Development &amp; Architecture</h3>
                             <p>Building lightning-fast, responsive web applications using HTML5, modern JavaScript,
                                 component architectures, and clean maintainable APIs.</p>
                         </div>
                         <span class="item-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                     </div>
 
-                    <div class="editorial-item reveal-on-scroll cursor-hover-trigger" data-cursor="ANIMATE">
+                    <div class="editorial-item cursor-hover-trigger" data-cursor="CREATE">
                         <span class="item-num">02</span>
                         <div class="item-details">
-                            <h3>CREATIVE TECHNOLOGY &amp; MOTION</h3>
-                            <p>Crafting scroll-driven canvas animations, frame playback sequences, interactive
-                                micro-animations, and 60fps hardware-accelerated transitions.</p>
+                            <h3>Creative Technology &amp; Interfaces</h3>
+                            <p>Crafting interactive digital products, clean responsive layouts, thoughtful
+                                micro-interactions, and high-performance frontend workflows.</p>
                         </div>
                         <span class="item-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                     </div>
 
-                    <div class="editorial-item reveal-on-scroll cursor-hover-trigger" data-cursor="DESIGN">
+                    <div class="editorial-item cursor-hover-trigger" data-cursor="DESIGN">
                         <span class="item-num">03</span>
                         <div class="item-details">
-                            <h3>UI/UX &amp; DIGITAL PRODUCT DESIGN</h3>
-                            <p>Designing sleek dark-mode interfaces, glassmorphism visual systems, fluid typography
-                                scale, and intuitive navigation flows.</p>
+                            <h3>UI/UX &amp; Digital Product Design</h3>
+                            <p>Designing minimalist SaaS interfaces, cohesive design systems, fluid typography
+                                scales, and intuitive navigation flows.</p>
                         </div>
                         <span class="item-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                     </div>
 
-                    <div class="editorial-item reveal-on-scroll cursor-hover-trigger" data-cursor="ENGINEER">
+                    <div class="editorial-item cursor-hover-trigger" data-cursor="ENGINEER">
                         <span class="item-num">04</span>
                         <div class="item-details">
-                            <h3>AI &amp; MACHINE LEARNING INTEGRATION</h3>
+                            <h3>AI &amp; Machine Learning Integration</h3>
                             <p>Integrating generative AI models, smart media pipelines, automated content generators,
                                 and custom browser tooling scripts.</p>
                         </div>
@@ -393,16 +235,15 @@
         <!-- 04 FEATURED PROJECT SECTION -->
         <section class="featured-section" id="featured">
             <div class="section-container">
-                <span class="section-tag">03 / FEATURED PROJECT</span>
+                <span class="section-tag">03 / Featured Project</span>
 
-                <div class="featured-card reveal-on-scroll cursor-hover-trigger" data-cursor="LAUNCH TOOLKIT">
+                <div class="featured-card cursor-hover-trigger" data-cursor="LAUNCH TOOLKIT">
                     <div class="featured-visual">
                         <img src="1.png" alt="Janiru Online Toolkit Application" class="featured-img">
-                        <div class="featured-overlay-gradient"></div>
                     </div>
                     <div class="featured-info">
-                        <span class="featured-badge">WEB APP / TOOLKIT</span>
-                        <h2 class="featured-title">JANIRU ONLINE TOOLKIT</h2>
+                        <span class="featured-badge">Web App / Toolkit</span>
+                        <h2 class="featured-title">Janiru Online Toolkit</h2>
                         <p class="featured-desc">
                             A powerful browser-based web suite engineered for automated media processing, utility
                             workflows, and content generator scripts.
@@ -413,7 +254,7 @@
                             <span>CSS Grid</span>
                             <span>Web API</span>
                         </div>
-                        <a href="https://jhnexustoollk.vercel.app/" class="btn" target="_blank">Launch Application <i
+                        <a href="https://jhnexustoollk.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">Launch Application <i
                                 class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     </div>
                 </div>
@@ -423,18 +264,18 @@
         <!-- 05 SELECTED WORKS SECTION -->
         <section class="works-section" id="work">
             <div class="section-container">
-                <span class="section-tag">04 / SELECTED WORK</span>
-                <h2 class="section-heading reveal-on-scroll">CRAFTED DIGITAL PROJECTS</h2>
+                <span class="section-tag">04 / Selected Work</span>
+                <h2 class="section-heading">Crafted Digital Projects</h2>
 
                 <div class="works-grid">
                     <!-- Project 01 -->
-                    <div class="work-card reveal-on-scroll cursor-hover-trigger" data-cursor="VIEW SUITE">
+                    <div class="work-card cursor-hover-trigger" data-cursor="VIEW SUITE">
                         <div class="work-img-wrapper">
                             <img src="icon.png" alt="JHP Capture Suite" class="work-img">
                         </div>
                         <div class="work-details">
-                            <span class="work-num">PROJECT 01</span>
-                            <h3>JHP CAPTURE SUITE</h3>
+                            <span class="work-num">Project 01</span>
+                            <h3>JHP Capture Suite</h3>
                             <p>High-efficiency desktop application for screen recording, snapshot capture, and media
                                 export workflows.</p>
                             <div class="work-tags">
@@ -448,13 +289,13 @@
                     </div>
 
                     <!-- Project 02 -->
-                    <div class="work-card reveal-on-scroll cursor-hover-trigger" data-cursor="VIEW VAULT">
+                    <div class="work-card cursor-hover-trigger" data-cursor="VIEW VAULT">
                         <div class="work-img-wrapper">
                             <img src="safebox.png" alt="SafeBox Security Vault" class="work-img">
                         </div>
                         <div class="work-details">
-                            <span class="work-num">PROJECT 02</span>
-                            <h3>SAFEBOX SECURITY VAULT</h3>
+                            <span class="work-num">Project 02</span>
+                            <h3>SafeBox Security Vault</h3>
                             <p>Encrypted data management vault designed for secure offline credential storage and
                                 privacy protection.</p>
                             <div class="work-tags">
@@ -473,40 +314,40 @@
         <!-- 06 ACADEMIC JOURNEY SECTION -->
         <section class="education-section" id="education">
             <div class="section-container">
-                <span class="section-tag">05 / ACADEMIC JOURNEY</span>
-                <h2 class="section-heading reveal-on-scroll">EDUCATION &amp; MILESTONES</h2>
+                <span class="section-tag">05 / Academic Journey</span>
+                <h2 class="section-heading">Education &amp; Milestones</h2>
 
                 <div class="edu-container">
-                    <div class="edu-box reveal-on-scroll cursor-hover-trigger" data-cursor="2012-2018">
+                    <div class="edu-box cursor-hover-trigger" data-cursor="2012-2018">
                         <div class="edu-img">
                             <img src="images.png" alt="Dharmasoka College Crest">
                         </div>
                         <div class="edu-content">
-                            <span class="edu-date">2012 — 2018</span>
+                            <span class="edu-date">2012 &mdash; 2018</span>
                             <h3>Dharmasoka College</h3>
                             <p>Primary Education (Grade 1 to 5). Foundation in logic, mathematics, and early technology
                                 exploration.</p>
                         </div>
                     </div>
 
-                    <div class="edu-box reveal-on-scroll cursor-hover-trigger" data-cursor="2019-2025">
+                    <div class="edu-box cursor-hover-trigger" data-cursor="2019-2025">
                         <div class="edu-img">
                             <img src="President's_College_Maharagama_Crest.png" alt="President's College Crest">
                         </div>
                         <div class="edu-content">
-                            <span class="edu-date">2019 — 2025</span>
+                            <span class="edu-date">2019 &mdash; 2025</span>
                             <h3>President's College</h3>
                             <p>Secondary Education (Grade 6 to 11). Advanced ICT studies, web programming, and creative
                                 multimedia projects.</p>
                         </div>
                     </div>
 
-                    <div class="edu-box reveal-on-scroll cursor-hover-trigger" data-cursor="2025-PRESENT">
+                    <div class="edu-box cursor-hover-trigger" data-cursor="2025-PRESENT">
                         <div class="edu-img">
                             <img src="Crest_of_Nalanda_College.png" alt="Nalanda College Crest">
                         </div>
                         <div class="edu-content">
-                            <span class="edu-date">2025 — Present</span>
+                            <span class="edu-date">2025 &mdash; Present</span>
                             <h3>Nalanda College</h3>
                             <p>Currently pursuing G.C.E. Advanced Level in Commerce Stream, combining business strategy
                                 with software innovation.</p>
@@ -519,59 +360,35 @@
         <!-- 07 PERSONAL PHILOSOPHY STATEMENT SECTION -->
         <section class="philosophy-section" id="philosophy">
             <div class="section-container">
-                <span class="section-tag">06 / PHILOSOPHY</span>
-                <div class="statement-wrapper reveal-on-scroll">
-                    <h2 class="statement-line">I DON'T JUST BUILD WEBSITES.</h2>
-                    <h2 class="statement-line highlight-line">I ENGINEER EXPERIENCES.</h2>
+                <span class="section-tag">06 / Philosophy</span>
+                <div class="statement-wrapper">
+                    <h2 class="statement-line">I don&rsquo;t just build websites.</h2>
+                    <h2 class="statement-line highlight-line">I engineer experiences.</h2>
                 </div>
             </div>
         </section>
 
         <!-- 08 CONTACT SECTION -->
-        <section class="contact-section" id="contact">
+        <section class="contact-section contact-section-cta" id="contact">
             <div class="section-container">
-                <span class="section-tag">07 / GET IN TOUCH</span>
-                <h2 class="contact-title reveal-on-scroll">LET'S BUILD SOMETHING EXTRAORDINARY.</h2>
-                <p class="contact-subtitle reveal-on-scroll">Have an exciting project, creative concept, or technical
-                    collaboration in mind? Reach out and let's bring it to life.</p>
+                <span class="section-tag">07 / Get in Touch</span>
+                <h2 class="contact-title">Let&rsquo;s build something extraordinary.</h2>
+                <p class="contact-subtitle">Have an exciting project, creative concept, or technical
+                    collaboration in mind? Reach out and let&rsquo;s bring it to life.</p>
 
-                <div class="contact-actions reveal-on-scroll">
+                <div class="contact-actions">
                     <a href="contact.html" class="btn cursor-hover-trigger" data-cursor="SEND">Send Message <i
                             class="fa-solid fa-paper-plane"></i></a>
                     <a href="https://whatsapp.com/channel/0029VbBx2Y75kg7DlgHl8109"
-                        class="btn btn-secondary cursor-hover-trigger" target="_blank" data-cursor="WHATSAPP">Join
+                        class="btn btn-secondary cursor-hover-trigger" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP">Join
                         Channel <i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
         </section>
 
-        <!-- Inline Typing Effect Script -->
-        <script>
-            const text = "JANIRU HANSAGA";
-            const typingElement = document.querySelector(".typing");
-            let index = 0;
-            let isDeleting = false;
-
-            function typeEffect() {
-                if (!typingElement) return;
-                typingElement.textContent = text.substring(0, index);
-                let speed = 150;
-                if (isDeleting) { index--; speed = 90; } else { index++; }
-
-                if (!isDeleting && index === text.length + 1) {
-                    isDeleting = true; speed = 2500;
-                } else if (isDeleting && index === 0) {
-                    isDeleting = false; speed = 500;
-                }
-                setTimeout(typeEffect, speed);
-            }
-
-            document.addEventListener("DOMContentLoaded", typeEffect);
-        </script>
-
+        <script src="creations.js"></script>
         <script src="music.js"></script>
         <script src="hero-animation.js"></script>
-        <script src="brand-intro.js"></script>
     </main>
 
     <script src="components.js"></script>

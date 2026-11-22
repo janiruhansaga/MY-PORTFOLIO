@@ -4,24 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Janiru Hansaga</title>
+    <title>About Me | Janiru Hansaga</title>
     <link rel="icon" type="image/x-icon" href="favicon.png">
-    
-    <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Google Fonts (Inter) & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Core Stylesheet -->
     <link rel="stylesheet" href="style.css">
-    
-    <!-- GSAP Animation Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 
 <body>
 
-    <!-- Custom Desktop Cursor -->
+    <!-- Subtle Custom Desktop Cursor -->
     <div class="custom-cursor" id="custom-cursor">
         <div class="cursor-dot"></div>
         <div class="cursor-ring"></div>
@@ -30,39 +28,72 @@
 
     <main id="main-content">
 
-        <section class="about-section" style="padding-top: 140px;">
+        <section class="about-section" id="about" style="padding-top: 64px;">
             <div class="section-container">
-                <span class="section-tag">01 / ABOUT ME</span>
-                <h2 class="section-heading reveal-on-scroll">TECH ENTENTHUSIAST &amp; CREATIVE DEVELOPER</h2>
+                <span class="section-tag">Personal Introduction</span>
+                <h1 class="section-heading">About Me</h1>
 
                 <div class="about-grid">
-                    <div class="about-visual-box reveal-on-scroll cursor-hover-trigger" data-cursor="JANIRU">
+                    <div class="about-visual-box cursor-hover-trigger" data-cursor="JANIRU">
                         <img src="my about.png" alt="Janiru Hansaga Portrait" class="about-img">
-                        <div class="visual-glass-overlay"></div>
                     </div>
 
-                    <div class="about-text-content reveal-on-scroll">
-                        <h3 class="about-statement">
-                            Hello! I'm <span>Janiru Hansaga</span>, a developer who loves blending logic with creativity.
-                        </h3>
+                    <div class="about-text-content">
+                        <h2 class="about-statement">
+                            Blending <span>technology, artificial intelligence, and digital creativity</span> into meaningful digital experiences.
+                        </h2>
                         <p class="about-paragraph">
-                            My passion lies at the intersection of <strong>Web Development</strong>, <strong>Creative Technology</strong>, and <strong>Artificial Intelligence</strong>.
-                        </p>
-                        <p class="about-paragraph">
-                            I build custom web applications, dynamic canvas animations, and high-performance digital tools. Beyond standard development, I experiment with digital art, AI rap music generation, and digital character storytelling.
+                            I&rsquo;m passionate about technology, artificial intelligence, digital creativity, and building innovative solutions. I enjoy exploring emerging technologies, creating AI-powered content, and transforming creative ideas into practical digital experiences.
                         </p>
 
-                        <div class="tech-tags" style="margin-top: 24px;">
-                            <span>Web Development</span>
-                            <span>AI &amp; Machine Learning</span>
-                            <span>Creative Motion</span>
-                            <span>Node.js &amp; Web APIs</span>
+                        <div class="about-interests">
+                            <span>Technology</span>
+                            <span>Artificial Intelligence</span>
+                            <span>Creative Media</span>
+                            <span>Digital Innovation</span>
                         </div>
 
-                        <div style="display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap;">
                             <a href="contact.html" class="btn cursor-hover-trigger" data-cursor="CONTACT">Contact Me <i class="fa-solid fa-arrow-right"></i></a>
-                            <a href="janiruonline.html" class="btn btn-secondary cursor-hover-trigger" data-cursor="TOOLKIT">Explore Toolkit <i class="fa-solid fa-wrench"></i></a>
+                            <a href="index.html#creations" class="btn btn-secondary cursor-hover-trigger" data-cursor="CREATIONS">View My Creations <i class="fa-solid fa-clapperboard"></i></a>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Leadership & Experience Subsection -->
+                <div class="leadership-subsection" id="leadership">
+                    <div class="leadership-header">
+                        <h2 class="leadership-title">Leadership &amp; Experience</h2>
+                    </div>
+
+                    <div class="leadership-grid">
+                        <!-- Position 01 -->
+                        <article class="leadership-card">
+                            <div class="leadership-main">
+                                <div class="leadership-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div class="leadership-meta">
+                                    <h3 class="leadership-role">IT Manager</h3>
+                                    <p class="leadership-org">Nalanda College Entrepreneur Society</p>
+                                </div>
+                            </div>
+                            <span class="leadership-term">2026/27</span>
+                        </article>
+
+                        <!-- Position 02 -->
+                        <article class="leadership-card">
+                            <div class="leadership-main">
+                                <div class="leadership-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                </div>
+                                <div class="leadership-meta">
+                                    <h3 class="leadership-role">Editor</h3>
+                                    <p class="leadership-org">Nalanda College Economics Society</p>
+                                </div>
+                            </div>
+                            <span class="leadership-term">2026/27</span>
+                        </article>
                     </div>
                 </div>
             </div>

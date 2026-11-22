@@ -9,36 +9,46 @@ document.addEventListener("DOMContentLoaded", function () {
     style.innerHTML = `
         .music-btn-fixed {
             position: fixed;
-            bottom: 20px;
-            right: 20px; /* දකුණු පැත්තේ යට */
-            width: 50px;
-            height: 50px;
-            background-color: #00ccff; /* බට්න් එකේ පාට */
+            bottom: 24px;
+            right: 24px;
+            width: 46px;
+            height: 46px;
+            background-color: #FFFFFF;
             border-radius: 50%;
-            border: none;
+            border: 1px solid #E2E8F0;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(0, 204, 255, 0.4);
+            box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
             display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 9999; /* හැම එකටම උඩින් */
-            transition: transform 0.3s, background-color 0.3s;
+            z-index: 950;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .music-btn-fixed:hover {
-            transform: scale(1.1);
-            background-color: #fff;
+            transform: translateY(-2px);
+            border-color: #4F46E5;
+            box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.22);
         }
         .music-btn-fixed i {
-            font-size: 20px;
-            color: #000;
+            font-size: 16px;
+            color: #18181B;
+            transition: color 0.25s ease;
         }
-        .music-pulse {
-            animation: pulse-animation 2s infinite;
+        .music-btn-fixed:hover i {
+            color: #4F46E5;
+        }
+        .music-btn-fixed.music-pulse {
+            background-color: #4F46E5;
+            border-color: #4F46E5;
+            animation: pulse-animation 2.2s infinite;
+        }
+        .music-btn-fixed.music-pulse i {
+            color: #FFFFFF;
         }
         @keyframes pulse-animation {
-            0% { box-shadow: 0 0 0 0 rgba(0, 204, 255, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(0, 204, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 204, 255, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+            70% { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
         }
     `;
     document.head.appendChild(style);
@@ -47,6 +57,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const btn = document.createElement('button');
     btn.className = "music-btn-fixed";
     btn.id = "globalMusicBtn";
+    btn.setAttribute("aria-label", "Toggle background music");
+    btn.setAttribute("title", "Toggle ambient audio");
     btn.innerHTML = '<i class="fa-solid fa-music"></i>'; // අයිකන් එක
     document.body.appendChild(btn);
 

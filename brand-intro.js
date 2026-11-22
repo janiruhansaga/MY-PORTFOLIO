@@ -157,25 +157,25 @@
                 });
             }
 
-            const nav = document.getElementById('global-nav');
-            if (nav) {
-                nav.style.display = 'flex';
-                nav.animate([
-                    { opacity: 0, transform: 'translateY(-20px)' },
+            const navWrap = document.getElementById('global-nav-wrap');
+            if (navWrap) {
+                navWrap.style.display = 'flex';
+                navWrap.animate([
+                    { opacity: 0, transform: 'translateY(-14px)' },
                     { opacity: 1, transform: 'translateY(0)' }
                 ], {
-                    duration: 800,
-                    delay: 100,
+                    duration: 700,
+                    delay: 80,
                     easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
                     fill: 'forwards'
                 });
             }
-        }, 2250);
+        }, 2050);
 
-        // 07 — Complete & Cleanup Intro (at 3.1s)
+        // 07 — Complete & Cleanup Intro (at 2.85s)
         setTimeout(() => {
             finishIntro(overlay);
-        }, 3100);
+        }, 2850);
     }
 
     function finishIntro(overlay) {
@@ -189,7 +189,7 @@
             document.documentElement.classList.remove('intro-locked');
             
             const mainContent = document.getElementById('main-content');
-            const nav = document.getElementById('global-nav');
+            const navWrap = document.getElementById('global-nav-wrap');
             if (mainContent) {
                 if (typeof mainContent.getAnimations === 'function') {
                     mainContent.getAnimations().forEach(anim => anim.cancel());
@@ -197,10 +197,13 @@
                 mainContent.style.opacity = '1';
                 mainContent.style.transform = '';
             }
-            if (nav) {
-                nav.style.display = 'flex';
-                nav.style.opacity = '1';
-                nav.style.transform = '';
+            if (navWrap) {
+                if (typeof navWrap.getAnimations === 'function') {
+                    navWrap.getAnimations().forEach(anim => anim.cancel());
+                }
+                navWrap.style.display = 'flex';
+                navWrap.style.opacity = '1';
+                navWrap.style.transform = '';
             }
             
             sessionStorage.setItem('janiru_brand_intro_played', 'true');
