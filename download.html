@@ -115,7 +115,7 @@
                             <img src="jh-music-icon.png" alt="JH Music Logo" class="work-img">
                         </div>
                         <div class="work-details">
-                            <span class="work-num">Android App &bull; APK</span>
+                            <span class="work-num" id="jhMusicVersionMeta">Android App &bull; Latest Release</span>
                             <h3>JH Music</h3>
                             <p>Enjoy your favorite songs with free background playback—keep your music playing seamlessly even while using other apps or with your screen off.</p>
                             <div class="work-tags">
@@ -123,13 +123,100 @@
                                 <span>Free Background Play</span>
                                 <span>Music Player</span>
                             </div>
-                            <a href="JH Music.apk" class="btn" download style="width: 100%;">Download APK <i class="fa-solid fa-download"></i></a>
+                            <div class="apk-download-row">
+                                <a id="jhMusicDownloadBtn" href="https://github.com/janiruhansaga/Musuc/releases/latest" target="_blank" rel="noopener noreferrer" class="btn apk-download-btn">
+                                    Download JH Music APK <i class="fa-solid fa-download" aria-hidden="true"></i>
+                                </a>
+                                <span id="jhMusicVersionBadge" class="apk-version-badge" aria-live="polite" title="Latest GitHub release version">Latest</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <script>
+            (function () {
+                const REPO = "janiruhansaga/Musuc";
+                const LATEST_API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
+                const FALLBACK_RELEASE_URL = `https://github.com/${REPO}/releases/latest`;
+
+                const downloadBtn = document.getElementById("jhMusicDownloadBtn");
+                const versionBadge = document.getElementById("jhMusicVersionBadge");
+                const versionMeta = document.getElementById("jhMusicVersionMeta");
+
+                if (!downloadBtn) return;
+
+                function applyFallback(tag) {
+                    downloadBtn.href = FALLBACK_RELEASE_URL;
+                    downloadBtn.removeAttribute("download");
+                    downloadBtn.setAttribute("target", "_blank");
+                    downloadBtn.setAttribute("rel", "noopener noreferrer");
+
+                    if (versionBadge) {
+                        versionBadge.textContent = tag || "Latest";
+                    }
+                    if (versionMeta) {
+                        versionMeta.textContent = tag ? `Android App • ${tag}` : "Android App • Latest Release";
+                    }
+                }
+
+                async function loadLatestApkRelease() {
+                    try {
+                        // Use fetch cache: "no-store" to bypass browser caching without triggering
+                        // disallowed Cache-Control/Pragma CORS preflight headers on api.github.com.
+                        const response = await fetch(LATEST_API_URL, {
+                            method: "GET",
+                            cache: "no-store",
+                            headers: {
+                                Accept: "application/vnd.github+json"
+                            }
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`GitHub API responded with status ${response.status}`);
+                        }
+
+                        const release = await response.json();
+                        const tagName = typeof release.tag_name === "string" ? release.tag_name.trim() : "";
+                        const assets = Array.isArray(release.assets) ? release.assets : [];
+                        const apkAsset = assets.find(
+                            (asset) =>
+                                asset &&
+                                typeof asset.name === "string" &&
+                                asset.name.toLowerCase().endsWith(".apk") &&
+                                typeof asset.browser_download_url === "string" &&
+                                asset.browser_download_url.startsWith("https://")
+                        );
+
+                        if (!apkAsset) {
+                            applyFallback(tagName);
+                            return;
+                        }
+
+                        downloadBtn.href = apkAsset.browser_download_url;
+                        downloadBtn.setAttribute("download", apkAsset.name);
+                        downloadBtn.removeAttribute("target");
+                        downloadBtn.setAttribute("rel", "noopener noreferrer");
+
+                        if (versionBadge) {
+                            versionBadge.textContent = tagName || "Latest";
+                        }
+                        if (versionMeta && tagName) {
+                            versionMeta.textContent = `Android App • ${tagName}`;
+                        }
+                    } catch (_err) {
+                        applyFallback("");
+                    }
+                }
+
+                if (document.readyState === "loading") {
+                    document.addEventListener("DOMContentLoaded", loadLatestApkRelease);
+                } else {
+                    loadLatestApkRelease();
+                }
+            })();
+        </script>
         <script src="music.js"></script>
         <script src="hero-animation.js"></script>
     </main>
