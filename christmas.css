@@ -1,0 +1,288 @@
+/* ==========================================================================
+   CHRISTMAS VIBE — REFINED WINTER & HOLIDAY THEME LAYER
+   Designed to harmonize with Janiru Hansaga's light minimalist portfolio
+   ========================================================================== */
+
+/* Full-viewport high-DPI canvas for snow, Santa's sleigh, stardust & gifts */
+#christmas-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1500;
+    display: block;
+    transition: opacity 0.45s ease;
+}
+
+body.christmas-off #christmas-canvas,
+body.christmas-off #christmas-lights,
+body.christmas-off #christmas-frost-floor,
+body.christmas-off #santa-lottie-widget {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* ==========================================================================
+   PINNED BOTTOM-LEFT SANTA LOTTIE ANIMATION
+   ========================================================================== */
+#santa-lottie-widget {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 150px;
+    height: 150px;
+    z-index: 9999;
+    pointer-events: none;
+    background: transparent;
+    transition: opacity 0.45s ease;
+}
+
+#santa-lottie-widget svg {
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent !important;
+    display: block;
+}
+
+/* ==========================================================================
+   DELICATE TOP FAIRY LIGHTS GARLAND
+   ========================================================================== */
+#christmas-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 36px;
+    pointer-events: none;
+    z-index: 995;
+    overflow: hidden;
+    transition: opacity 0.45s ease;
+}
+
+.christmas-wire-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 34px;
+    display: block;
+}
+
+.christmas-bulb-wrap {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: xmasBulbSway 4.8s ease-in-out infinite;
+}
+
+.christmas-bulb-socket {
+    width: 5px;
+    height: 5px;
+    border-radius: 2px 2px 1px 1px;
+    background: #334155;
+    margin-bottom: -1px;
+}
+
+.christmas-bulb {
+    width: 9px;
+    height: 13px;
+    border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+    position: relative;
+    animation: xmasTwinkle var(--twinkle-dur, 2.6s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+}
+
+.christmas-bulb::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 3px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.christmas-bulb.bulb-gold {
+    background: radial-gradient(circle at 38% 35%, #FEF9C3, #F59E0B 70%, #B45309 100%);
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.65), 0 0 18px rgba(251, 191, 36, 0.42);
+}
+
+.christmas-bulb.bulb-red {
+    background: radial-gradient(circle at 38% 35%, #FECACA, #EF4444 68%, #B91C1C 100%);
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.58), 0 0 16px rgba(220, 38, 38, 0.35);
+}
+
+.christmas-bulb.bulb-green {
+    background: radial-gradient(circle at 38% 35%, #BBF7D0, #10B981 68%, #047857 100%);
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.55), 0 0 16px rgba(5, 150, 105, 0.32);
+}
+
+.christmas-bulb.bulb-ice {
+    background: radial-gradient(circle at 38% 35%, #E0F2FE, #38BDF8 68%, #0284C7 100%);
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.58), 0 0 16px rgba(14, 165, 233, 0.34);
+}
+
+@keyframes xmasTwinkle {
+    0%, 100% {
+        opacity: 1;
+        filter: brightness(1.12);
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.58;
+        filter: brightness(0.86);
+        transform: scale(0.93);
+    }
+}
+
+@keyframes xmasBulbSway {
+    0%, 100% {
+        transform: rotate(-2.5deg);
+    }
+    50% {
+        transform: rotate(2.5deg);
+    }
+}
+
+/* ==========================================================================
+   SUBTLE FROSTED WINTER FLOOR MIST
+   ========================================================================== */
+#christmas-frost-floor {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44px;
+    pointer-events: none;
+    z-index: 940;
+    background: linear-gradient(
+        to top,
+        rgba(224, 242, 254, 0.62) 0%,
+        rgba(240, 249, 255, 0.28) 52%,
+        rgba(248, 250, 252, 0) 100%
+    );
+    transition: opacity 0.45s ease;
+}
+
+/* ==========================================================================
+   SUBTLE FESTIVE ACCENT ON FLOATING NAVBAR
+   ========================================================================== */
+body:not(.christmas-off) #global-nav {
+    box-shadow:
+        0 8px 28px -6px rgba(15, 23, 42, 0.08),
+        0 2px 6px rgba(15, 23, 42, 0.03),
+        0 0 0 1px rgba(186, 230, 253, 0.65),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+body:not(.christmas-off) #global-nav .logo-mark {
+    position: relative;
+}
+
+/* Subtle Santa-hat accent badge on the brand monogram */
+body:not(.christmas-off) #global-nav .logo-mark::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: -5px;
+    width: 14px;
+    height: 11px;
+    background:
+        radial-gradient(circle at 90% 25%, #FFFFFF 0 2.5px, transparent 2.8px),
+        linear-gradient(145deg, #DC2626 0%, #B91C1C 72%, #FFFFFF 73%, #FFFFFF 100%);
+    border-radius: 70% 30% 45% 45% / 85% 45% 35% 35%;
+    transform: rotate(18deg);
+    box-shadow: 0 2px 4px rgba(185, 28, 28, 0.28);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   FLOATING CHRISTMAS TOGGLE BUTTON (HARMONIZED WITH MUSIC BUTTON)
+   ========================================================================== */
+.christmas-toggle-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #DC2626;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 950;
+    box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                color 0.25s ease;
+}
+
+.christmas-toggle-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: #F59E0B;
+    box-shadow: 0 10px 24px -4px rgba(245, 158, 11, 0.28);
+}
+
+.christmas-toggle-btn i {
+    font-size: 17px;
+    transition: transform 0.35s ease;
+}
+
+.christmas-toggle-btn.is-active {
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    border-color: #DC2626;
+    color: #FEF08A;
+    box-shadow: 0 8px 22px -4px rgba(220, 38, 38, 0.4), 0 0 0 3px rgba(254, 240, 138, 0.3);
+}
+
+.christmas-toggle-btn.is-active:hover {
+    box-shadow: 0 10px 26px -4px rgba(220, 38, 38, 0.5), 0 0 0 4px rgba(251, 191, 36, 0.35);
+}
+
+.christmas-toggle-btn.is-active i {
+    animation: xmasSnowSpin 9s linear infinite;
+}
+
+.christmas-toggle-btn:not(.is-active) {
+    color: #64748B;
+}
+
+@keyframes xmasSnowSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    #christmas-lights {
+        height: 30px;
+    }
+
+    .christmas-toggle-btn {
+        bottom: 76px;
+        right: 20px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-bulb,
+    .christmas-bulb-wrap,
+    .christmas-toggle-btn.is-active i {
+        animation: none !important;
+    }
+}

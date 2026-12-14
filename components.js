@@ -102,6 +102,19 @@ document.addEventListener("DOMContentLoaded", () => {
         document.head.appendChild(link);
     }
 
+    // Load site-wide Christmas Vibe (snowfall, fairy lights & Santa sleigh)
+    if (!document.querySelector('link[href="christmas.css"]')) {
+        const xmasCss = document.createElement('link');
+        xmasCss.rel = 'stylesheet';
+        xmasCss.href = 'christmas.css';
+        document.head.appendChild(xmasCss);
+    }
+    if (!document.querySelector('script[src="christmas.js"]') && !window.__christmasVibeInitialized) {
+        const xmasScript = document.createElement('script');
+        xmasScript.src = 'christmas.js';
+        document.body.appendChild(xmasScript);
+    }
+
     const legacyNav = document.querySelector('body > .navbar, main > .navbar');
     if (legacyNav) {
         legacyNav.style.display = 'none';
