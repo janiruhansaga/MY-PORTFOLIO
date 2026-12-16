@@ -4,9 +4,10 @@
  * HOW TO ADD MORE CREATIONS:
  * Append an object to `window.MY_CREATIONS_DATA` below.
  * Supports:
- *   - Google Drive sharing links (automatically converted to responsive 16:9 /preview iframe)
+ *   - Locally hosted web-optimized H.264 video files (.mp4 / .webm) — best mobile compatibility
+ *   - Google Drive sharing links (native HTML5 <video playsinline> streaming with automatic
+ *     Google Drive /preview iframe fallback)
  *   - YouTube URLs (automatically converted to responsive 16:9 embedded player)
- *   - Locally hosted video files (.mp4 / .webm)
  *   - Static AI Art / Creative Project cards
  *
  * Schema:
@@ -16,8 +17,9 @@
  *   description: "Short description of the creation.",
  *   category: "AI Videos" | "AI Art" | "Creative Projects",
  *   date: "2026",                      // Optional
- *   thumbnail: "optional/thumb.jpg",   // Optional (auto-derived for Google Drive / YouTube)
- *   videoUrl: "https://drive.google.com/file/d/.../view?usp=sharing",
+ *   thumbnail: "videos/thumb.jpg",     // Optional (auto-derived for Google Drive / YouTube)
+ *   videoUrl: "videos/trailer.mp4",    // Local .mp4, Google Drive URL, or YouTube URL
+ *   driveFallbackUrl: "https://...",   // Optional Google Drive fallback URL
  *   externalUrl: "https://..."         // Optional (for non-video external projects only)
  * }
  */
@@ -29,7 +31,9 @@ window.MY_CREATIONS_DATA = [
         description: "AI-generated cinematic trailer production created for Revolution '26.",
         category: "AI Videos",
         date: "2026",
-        videoUrl: "https://drive.google.com/file/d/1eeCZl6AmFFWjFLmd5FVnSdASlPZD83gS/view?usp=sharing"
+        thumbnail: "videos/revolution-26-trailer.jpg",
+        videoUrl: "videos/revolution-26-trailer.mp4",
+        driveFallbackUrl: "https://drive.google.com/file/d/1eeCZl6AmFFWjFLmd5FVnSdASlPZD83gS/view?usp=sharing"
     },
     {
         id: "prefect-day-trailer-2026",
@@ -37,7 +41,9 @@ window.MY_CREATIONS_DATA = [
         description: "AI-generated promotional trailer production crafted for Prefect Day 2026.",
         category: "AI Videos",
         date: "2026",
-        videoUrl: "https://drive.google.com/file/d/1lqps7kmG-N2gsaBe2ZrjJoVF36sLgIfB/view?usp=sharing"
+        thumbnail: "videos/prefect-day-trailer-2026.jpg",
+        videoUrl: "videos/prefect-day-trailer-2026.mp4",
+        driveFallbackUrl: "https://drive.google.com/file/d/1lqps7kmG-N2gsaBe2ZrjJoVF36sLgIfB/view?usp=sharing"
     }
 ];
 
@@ -61,14 +67,6 @@ window.MY_CREATIONS_DATA = [
 
     /**
      * Extract Google Drive File ID from sharing, preview, open, or uc URLs.
-     * Supports:
-     *   - https://drive.google.com/file/d/<ID>/view?usp=sharing
-     *   - https://drive.google.com/file/d/<ID>/view?usp=drive_link
-     *   - https://drive.google.com/file/d/<ID>/preview
-     *   - https://drive.google.com/file/d/<ID>
-     *   - https://drive.google.com/a/<domain>/file/d/<ID>/view
-     *   - https://drive.google.com/open?id=<ID>
-     *   - https://drive.google.com/uc?id=<ID>
      */
     function getGoogleDriveFileId(url) {
         if (!url || typeof url !== "string") return null;
@@ -87,6 +85,13 @@ window.MY_CREATIONS_DATA = [
     function getGoogleDriveEmbedUrl(url) {
         const fileId = getGoogleDriveFileId(url);
         return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : null;
+    }
+
+    function getGoogleDriveDirectStreamUrl(url) {
+        const fileId = getGoogleDriveFileId(url);
+        return fileId
+            ? `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`
+            : null;
     }
 
     function getGoogleDriveThumbnailUrl(url) {
@@ -120,38 +125,86 @@ window.MY_CREATIONS_DATA = [
             const ytId = getYouTubeVideoId(item.videoUrl);
             if (ytId) return `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
         }
+        if (item.driveFallbackUrl) {
+            const fallbackThumb = getGoogleDriveThumbnailUrl(item.driveFallbackUrl);
+            if (fallbackThumb) return fallbackThumb;
+        }
         return "";
     }
 
+    function getItemDriveFallbackEmbed(item) {
+        if (!item) return null;
+        return (
+            getGoogleDriveEmbedUrl(item.videoUrl) ||
+            getGoogleDriveEmbedUrl(item.driveFallbackUrl)
+        );
+    }
+
     /**
-     * Build the responsive embedded player markup for a creation item.
-     * - No fixed pixel dimensions (CSS handles 100% width & 16:9 ratio).
-     * - No forced autoplay; visitors start playback manually.
-     * - No blocking overlays over the iframe.
-     * - No download buttons or direct download links.
+     * Build the Google Drive /preview iframe fallback markup.
      */
+    function buildDriveIframeHTML(item, loadingMode) {
+        const safeTitle = escapeHTML(item.title || "Embedded Video");
+        const driveEmbed = getItemDriveFallbackEmbed(item);
+        return `
+            <div class="creation-video-backdrop" aria-hidden="true">
+                <span class="creation-video-loader-dot"></span>
+                <span>Loading video player&hellip;</span>
+            </div>
+            <iframe
+                class="creation-video-iframe"
+                src="${escapeHTML(driveEmbed || "")}"
+                title="${safeTitle}"
+                allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
+                allowfullscreen
+                loading="${loadingMode || "lazy"}"
+                referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+        `;
+    }
+
+    /**
+     * Build native HTML5 <video playsinline> player markup with centered tap-to-play trigger.
+     * Ensures upright 16:9 framing (object-fit: contain), native mobile fullscreen,
+     * zero cropping/rotation glitches, no forced autoplay, and no download buttons.
+     */
+    function buildNativeVideoHTML(src, item) {
+        const safeTitle = escapeHTML(item.title || "Embedded Video");
+        const thumb = resolveThumbnailUrl(item);
+        const typeAttr = /\.webm(\?|$)/i.test(src) ? ' type="video/webm"' : ' type="video/mp4"';
+
+        return `
+            <video
+                class="creation-video-native"
+                controls
+                controlsList="nodownload"
+                disablePictureInPicture
+                oncontextmenu="return false;"
+                playsinline
+                webkit-playsinline="true"
+                x5-playsinline="true"
+                preload="metadata"
+                aria-label="${safeTitle}"
+                ${thumb ? `poster="${escapeHTML(thumb)}"` : ""}
+            >
+                <source src="${escapeHTML(src)}"${typeAttr}>
+                Your browser does not support HTML5 video playback.
+            </video>
+            <button
+                type="button"
+                class="creation-video-play-trigger"
+                aria-label="Play ${safeTitle}"
+            >
+                <span class="creation-video-play-circle" aria-hidden="true">
+                    <i class="fa-solid fa-play"></i>
+                </span>
+            </button>
+        `;
+    }
+
     function buildEmbeddedPlayerHTML(item, loadingMode) {
         const safeTitle = escapeHTML(item.title || "Embedded Video");
-        const driveEmbed = getGoogleDriveEmbedUrl(item.videoUrl);
         const ytEmbed = getYouTubeEmbedUrl(item.videoUrl);
-
-        if (driveEmbed) {
-            return `
-                <div class="creation-video-backdrop" aria-hidden="true">
-                    <span class="creation-video-loader-dot"></span>
-                    <span>Loading video player&hellip;</span>
-                </div>
-                <iframe
-                    class="creation-video-iframe"
-                    src="${escapeHTML(driveEmbed)}"
-                    title="${safeTitle}"
-                    allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
-                    allowfullscreen
-                    loading="${loadingMode || "lazy"}"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                ></iframe>
-            `;
-        }
 
         if (ytEmbed) {
             return `
@@ -167,22 +220,88 @@ window.MY_CREATIONS_DATA = [
             `;
         }
 
-        const thumb = resolveThumbnailUrl(item);
-        return `
-            <video
-                class="creation-video-native"
-                controls
-                controlsList="nodownload"
-                disablePictureInPicture
-                oncontextmenu="return false;"
-                playsinline
-                preload="metadata"
-                ${thumb ? `poster="${escapeHTML(thumb)}"` : ""}
-            >
-                <source src="${escapeHTML(item.videoUrl || "")}">
-                Your browser does not support HTML5 video playback.
-            </video>
-        `;
+        const driveStream = getGoogleDriveDirectStreamUrl(item.videoUrl);
+        if (driveStream) {
+            return buildNativeVideoHTML(driveStream, item);
+        }
+
+        return buildNativeVideoHTML(item.videoUrl || "", item);
+    }
+
+    /**
+     * Attach interactive play trigger + codec/network health-check fallback to a player container.
+     */
+    function bindVideoContainer(container, item, loadingMode) {
+        if (!container || !item) return;
+
+        const video = container.querySelector("video.creation-video-native");
+        if (!video) return;
+
+        const source = video.querySelector("source");
+        const playTrigger = container.querySelector(".creation-video-play-trigger");
+        const hasDriveFallback = Boolean(getItemDriveFallbackEmbed(item));
+        let didFallback = false;
+
+        function fallbackToDriveIframe() {
+            if (didFallback || !hasDriveFallback || !container.isConnected) return;
+            didFallback = true;
+            try {
+                video.pause();
+            } catch (_e) {
+                // Ignore pause errors during teardown
+            }
+            container.innerHTML = buildDriveIframeHTML(item, loadingMode || "eager");
+        }
+
+        function hidePlayTrigger() {
+            if (playTrigger && playTrigger.parentNode) {
+                playTrigger.remove();
+            }
+        }
+
+        function checkVideoDimensions() {
+            if (video.readyState >= 1 && (!video.videoWidth || !video.videoHeight)) {
+                fallbackToDriveIframe();
+            }
+        }
+
+        video.addEventListener("error", fallbackToDriveIframe, { once: true });
+        if (source) {
+            source.addEventListener("error", fallbackToDriveIframe, { once: true });
+        }
+        video.addEventListener("loadedmetadata", checkVideoDimensions, { once: true });
+        video.addEventListener("loadeddata", checkVideoDimensions, { once: true });
+
+        video.addEventListener("play", () => {
+            hidePlayTrigger();
+            document.querySelectorAll("video.creation-video-native").forEach((other) => {
+                if (other !== video && !other.paused) {
+                    other.pause();
+                }
+            });
+            setTimeout(() => {
+                if (!didFallback && video.isConnected && !video.paused && video.readyState >= 2) {
+                    if (!video.videoWidth || !video.videoHeight) {
+                        fallbackToDriveIframe();
+                    }
+                }
+            }, 900);
+        });
+
+        if (playTrigger) {
+            playTrigger.addEventListener("click", (e) => {
+                e.stopPropagation();
+                hidePlayTrigger();
+                const playPromise = video.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch((err) => {
+                        if (err && (err.name === "NotSupportedError" || err.name === "AbortError")) {
+                            fallbackToDriveIframe();
+                        }
+                    });
+                }
+            });
+        }
     }
 
     function renderFilters(container) {
@@ -319,6 +438,13 @@ window.MY_CREATIONS_DATA = [
             })
             .join("");
 
+        gridEl.querySelectorAll("[data-video-slot]").forEach((slot) => {
+            const idx = parseInt(slot.getAttribute("data-video-slot"), 10);
+            if (!Number.isNaN(idx) && items[idx]) {
+                bindVideoContainer(slot, items[idx], "lazy");
+            }
+        });
+
         gridEl.querySelectorAll("[data-open-theater]").forEach((trigger) => {
             trigger.addEventListener("click", (e) => {
                 e.stopPropagation();
@@ -373,6 +499,14 @@ window.MY_CREATIONS_DATA = [
     function pauseInlineSlot(index) {
         const slot = document.querySelector(`[data-video-slot="${index}"]`);
         if (!slot) return;
+        const activeVideo = slot.querySelector("video");
+        if (activeVideo) {
+            try {
+                activeVideo.pause();
+            } catch (_e) {
+                // Ignore
+            }
+        }
         slot.innerHTML = `
             <div class="creation-video-paused-state">
                 <i class="fa-solid fa-expand" aria-hidden="true"></i>
@@ -387,6 +521,7 @@ window.MY_CREATIONS_DATA = [
         const slot = document.querySelector(`[data-video-slot="${index}"]`);
         if (!item || !slot) return;
         slot.innerHTML = buildEmbeddedPlayerHTML(item, "lazy");
+        bindVideoContainer(slot, item, "lazy");
     }
 
     function openVideoModal(item, index) {
@@ -408,9 +543,11 @@ window.MY_CREATIONS_DATA = [
         categoryEl.textContent = item.category || "AI Videos";
         descEl.textContent = item.description || "";
         playerEl.innerHTML = buildEmbeddedPlayerHTML(item, "eager");
+        bindVideoContainer(playerEl, item, "eager");
 
         backdrop.hidden = false;
         backdrop.scrollTop = 0;
+        document.body.classList.add("video-modal-open");
         requestAnimationFrame(() => {
             backdrop.classList.add("is-open");
             if (closeBtn) closeBtn.focus();
@@ -429,8 +566,19 @@ window.MY_CREATIONS_DATA = [
 
         setTimeout(() => {
             backdrop.hidden = true;
-            if (playerEl) playerEl.innerHTML = "";
+            if (playerEl) {
+                const activeVideo = playerEl.querySelector("video");
+                if (activeVideo) {
+                    try {
+                        activeVideo.pause();
+                    } catch (_e) {
+                        // Ignore
+                    }
+                }
+                playerEl.innerHTML = "";
+            }
             document.body.style.overflow = "";
+            document.body.classList.remove("video-modal-open");
             if (restoreIdx !== null) {
                 restoreInlineSlot(restoreIdx);
             }
