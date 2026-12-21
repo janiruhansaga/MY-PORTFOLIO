@@ -13,11 +13,13 @@ document.addEventListener("DOMContentLoaded", function () {
             right: 24px;
             width: 46px;
             height: 46px;
-            background-color: #FFFFFF;
+            background: rgba(16, 20, 32, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 50%;
-            border: 1px solid #E2E8F0;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             cursor: pointer;
-            box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -26,29 +28,36 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         .music-btn-fixed:hover {
             transform: translateY(-2px);
-            border-color: #4F46E5;
-            box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.22);
+            border-color: rgba(167, 139, 250, 0.65);
+            box-shadow: 0 12px 28px -6px rgba(139, 92, 246, 0.45);
         }
         .music-btn-fixed i {
             font-size: 16px;
-            color: #18181B;
+            color: #F4F7FC;
             transition: color 0.25s ease;
         }
         .music-btn-fixed:hover i {
-            color: #4F46E5;
+            color: #C4B5FD;
         }
         .music-btn-fixed.music-pulse {
-            background-color: #4F46E5;
-            border-color: #4F46E5;
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+            border-color: rgba(255, 255, 255, 0.35);
             animation: pulse-animation 2.2s infinite;
         }
         .music-btn-fixed.music-pulse i {
             color: #FFFFFF;
         }
         @keyframes pulse-animation {
-            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
-            70% { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5); }
+            70% { box-shadow: 0 0 0 12px rgba(139, 92, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+        }
+        @media (max-width: 768px) {
+            .music-btn-fixed {
+                right: 18px;
+                width: 42px;
+                height: 42px;
+            }
         }
     `;
     document.head.appendChild(style);

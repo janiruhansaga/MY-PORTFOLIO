@@ -190,6 +190,7 @@ window.MY_CREATIONS_DATA = [
                 <source src="${escapeHTML(src)}"${typeAttr}>
                 Your browser does not support HTML5 video playback.
             </video>
+            <span class="creation-preview-pill" aria-hidden="true">Preview</span>
             <button
                 type="button"
                 class="creation-video-play-trigger"
@@ -272,7 +273,13 @@ window.MY_CREATIONS_DATA = [
         video.addEventListener("loadedmetadata", checkVideoDimensions, { once: true });
         video.addEventListener("loadeddata", checkVideoDimensions, { once: true });
 
+        let userStartedPlayback = false;
+        let isHoverPreviewing = false;
+        let hoverTimer = null;
+
         video.addEventListener("play", () => {
+            if (isHoverPreviewing) return;
+            userStartedPlayback = true;
             hidePlayTrigger();
             document.querySelectorAll("video.creation-video-native").forEach((other) => {
                 if (other !== video && !other.paused) {
@@ -291,6 +298,17 @@ window.MY_CREATIONS_DATA = [
         if (playTrigger) {
             playTrigger.addEventListener("click", (e) => {
                 e.stopPropagation();
+                if (hoverTimer) {
+                    clearTimeout(hoverTimer);
+                    hoverTimer = null;
+                }
+                if (isHoverPreviewing) {
+                    isHoverPreviewing = false;
+                    container.classList.remove("is-hover-previewing");
+                    video.muted = false;
+                    video.currentTime = 0;
+                }
+                userStartedPlayback = true;
                 hidePlayTrigger();
                 const playPromise = video.play();
                 if (playPromise && typeof playPromise.catch === "function") {
@@ -299,6 +317,49 @@ window.MY_CREATIONS_DATA = [
                             fallbackToDriveIframe();
                         }
                     });
+                }
+            });
+        }
+
+        // Subtle muted hover-to-preview on desktop fine pointers (never interferes with mobile touch)
+        const supportsHover =
+            window.matchMedia &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (supportsHover && container.hasAttribute("data-video-slot")) {
+            container.addEventListener("mouseenter", () => {
+                if (userStartedPlayback || didFallback) return;
+                hoverTimer = setTimeout(() => {
+                    if (userStartedPlayback || didFallback || !video.isConnected) return;
+                    isHoverPreviewing = true;
+                    video.muted = true;
+                    container.classList.add("is-hover-previewing");
+                    const p = video.play();
+                    if (p && typeof p.catch === "function") {
+                        p.catch(() => {
+                            isHoverPreviewing = false;
+                            container.classList.remove("is-hover-previewing");
+                        });
+                    }
+                }, 320);
+            });
+
+            container.addEventListener("mouseleave", () => {
+                if (hoverTimer) {
+                    clearTimeout(hoverTimer);
+                    hoverTimer = null;
+                }
+                if (isHoverPreviewing && !userStartedPlayback) {
+                    isHoverPreviewing = false;
+                    container.classList.remove("is-hover-previewing");
+                    try {
+                        video.pause();
+                        video.currentTime = 0;
+                        video.muted = false;
+                    } catch (_e) {
+                        // Ignore
+                    }
                 }
             });
         }
@@ -399,7 +460,7 @@ window.MY_CREATIONS_DATA = [
         }
 
         return `
-            <article class="creation-card${hasVideo ? " is-video-card" : ""}" data-creation-id="${escapeHTML(item.id || String(index))}">
+            <article class="creation-card spotlight-card${hasVideo ? " is-video-card" : ""}" data-creation-id="${escapeHTML(item.id || String(index))}">
                 ${mediaHTML}
                 <div class="creation-card-body">
                     <div class="creation-card-meta">

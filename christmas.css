@@ -24,17 +24,18 @@ body.christmas-off #santa-lottie-widget {
 }
 
 /* ==========================================================================
-   PINNED BOTTOM-LEFT SANTA LOTTIE ANIMATION
+   PINNED BOTTOM-LEFT SANTA LOTTIE ANIMATION (INTEGRATED WITHOUT OBSTRUCTION)
    ========================================================================== */
 #santa-lottie-widget {
     position: fixed;
-    bottom: 20px;
-    left: 20px;
-    width: 150px;
-    height: 150px;
-    z-index: 9999;
+    bottom: 14px;
+    left: 14px;
+    width: 108px;
+    height: 108px;
+    z-index: 900;
     pointer-events: none;
     background: transparent;
+    opacity: 0.92;
     transition: opacity 0.45s ease;
 }
 
@@ -150,56 +151,40 @@ body.christmas-off #santa-lottie-widget {
 }
 
 /* ==========================================================================
-   SUBTLE FROSTED WINTER FLOOR MIST
+   SUBTLE FROSTED MIDNIGHT FLOOR MIST
    ========================================================================== */
 #christmas-frost-floor {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 44px;
+    height: 36px;
     pointer-events: none;
-    z-index: 940;
+    z-index: 880;
     background: linear-gradient(
         to top,
-        rgba(224, 242, 254, 0.62) 0%,
-        rgba(240, 249, 255, 0.28) 52%,
-        rgba(248, 250, 252, 0) 100%
+        rgba(186, 230, 253, 0.08) 0%,
+        rgba(139, 92, 246, 0.04) 52%,
+        rgba(7, 9, 15, 0) 100%
     );
     transition: opacity 0.45s ease;
 }
 
 /* ==========================================================================
-   SUBTLE FESTIVE ACCENT ON FLOATING NAVBAR
+   SUBTLE FESTIVE ACCENT ON LIQUID GLASS NAVBAR
    ========================================================================== */
 body:not(.christmas-off) #global-nav {
     box-shadow:
-        0 8px 28px -6px rgba(15, 23, 42, 0.08),
-        0 2px 6px rgba(15, 23, 42, 0.03),
-        0 0 0 1px rgba(186, 230, 253, 0.65),
-        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+        0 18px 44px -10px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(224, 242, 254, 0.3),
+        0 0 0 1px rgba(186, 230, 253, 0.16);
 }
 
 body:not(.christmas-off) #global-nav .logo-mark {
     position: relative;
 }
 
-/* Subtle Santa-hat accent badge on the brand monogram */
-body:not(.christmas-off) #global-nav .logo-mark::after {
-    content: "";
-    position: absolute;
-    top: -6px;
-    right: -5px;
-    width: 14px;
-    height: 11px;
-    background:
-        radial-gradient(circle at 90% 25%, #FFFFFF 0 2.5px, transparent 2.8px),
-        linear-gradient(145deg, #DC2626 0%, #B91C1C 72%, #FFFFFF 73%, #FFFFFF 100%);
-    border-radius: 70% 30% 45% 45% / 85% 45% 35% 35%;
-    transform: rotate(18deg);
-    box-shadow: 0 2px 4px rgba(185, 28, 28, 0.28);
-    pointer-events: none;
-}
+/* Official Santa-hat logo (jh-logo.png) already includes its own illustrated Santa hat */
 
 /* ==========================================================================
    FLOATING CHRISTMAS TOGGLE BUTTON (HARMONIZED WITH MUSIC BUTTON)
@@ -211,15 +196,17 @@ body:not(.christmas-off) #global-nav .logo-mark::after {
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    border: 1px solid #E2E8F0;
-    background: #FFFFFF;
-    color: #DC2626;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(16, 20, 32, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #F87171;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 950;
-    box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
                 background-color 0.25s ease,
                 border-color 0.25s ease,
@@ -268,12 +255,20 @@ body:not(.christmas-off) #global-nav .logo-mark::after {
 
 @media (max-width: 768px) {
     #christmas-lights {
-        height: 30px;
+        height: 26px;
+    }
+
+    #santa-lottie-widget {
+        width: 72px;
+        height: 72px;
+        bottom: 12px;
+        left: 10px;
+        opacity: 0.84;
     }
 
     .christmas-toggle-btn {
         bottom: 76px;
-        right: 20px;
+        right: 18px;
         width: 42px;
         height: 42px;
     }

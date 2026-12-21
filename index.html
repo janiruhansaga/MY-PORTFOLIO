@@ -9,15 +9,15 @@
         content="Portfolio of Janiru Hansaga — Creative developer engineering refined web applications, intelligent AI tools, and high-performance digital products.">
     <link rel="icon" type="image/x-icon" href="favicon.png">
 
-    <!-- Google Fonts (Inter) & FontAwesome -->
+    <!-- Google Fonts (Plus Jakarta Sans, Inter, JetBrains Mono) & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Core Stylesheet -->
+    <!-- Core Cinematic Liquid Glass Stylesheet & Seasonal Layer -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="christmas.css">
 </head>
@@ -33,61 +33,149 @@
 
     <main id="main-content">
 
-        <!-- 01 TWO-COLUMN HERO SECTION -->
-        <section class="hero-section" id="hero">
-            <div class="hero-container">
-                <div class="hero-grid">
-                    <!-- Left Column: Copy, CTAs & Highlights -->
-                    <div class="hero-left">
-                        <span class="hero-label">Creative Developer &amp; Digital Architect</span>
-                        <h1 class="hero-title">
-                            Hi, I&rsquo;m <span class="hero-accent">Janiru Hansaga.</span><br>
-                            Building Modern Digital Products.
-                        </h1>
-                        <p class="hero-desc">
-                            Engineering refined web applications, intelligent AI tools, and high-performance digital
-                            experiences at the intersection of clean technology and minimalist design.
-                        </p>
+        <!-- 01 CINEMATIC LAYERED PORTRAIT HERO SECTION -->
+        <section class="hero-section hero-portrait-cinema" id="hero">
+            <!-- Layer 0: Cinematic Liquid Glass Background Video + Studio Lighting -->
+            <div class="hero-media-stage" aria-hidden="true">
+                <div class="hero-ambient-fallback" data-parallax="0.32">
+                    <div class="hero-orb hero-orb-1"></div>
+                    <div class="hero-orb hero-orb-2"></div>
+                    <div class="hero-orb hero-orb-3"></div>
+                </div>
+                <div class="hero-bg-video-wrap" data-parallax="0.22">
+                    <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline webkit-playsinline="true" preload="auto" aria-hidden="true">
+                        <source src="videos/hero-bg.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="hero-video-scrim"></div>
+                <div class="hero-cursor-light" id="heroCursorLight"></div>
+                <div class="hero-grid-pattern"></div>
+                <div class="hero-rim-halo" data-parallax="0.42"></div>
+            </div>
 
-                        <div class="hero-cta-group">
-                            <a href="#work" class="btn cursor-hover-trigger" data-cursor="EXPLORE">View Selected Work <i
-                                    class="fa-solid fa-arrow-right"></i></a>
-                            <a href="contact.html" class="btn btn-secondary cursor-hover-trigger" data-cursor="CONTACT">Get in
-                                Touch <i class="fa-solid fa-paper-plane"></i></a>
+            <!-- Layer 1: Oversized Editorial Typography Behind the Portrait -->
+            <div class="hero-backdrop-type" aria-hidden="true" data-parallax="0.55">
+                <div class="hero-mega-row hero-mega-row-top">
+                    <span class="hero-mega-mask"><span class="hero-mega-word" id="heroMegaTop">JANIRU</span></span>
+                </div>
+                <div class="hero-mega-row hero-mega-row-bottom">
+                    <span class="hero-mega-mask"><span class="hero-mega-word hero-mega-word-accent" id="heroMegaBottom">HANSAGA</span></span>
+                </div>
+            </div>
+
+            <!-- Layer 2: Floating 3D Liquid Glass Project Previews (Behind & Around Portrait, Face Unobstructed) -->
+            <div class="hero-float-projects" aria-label="Featured project previews">
+                <button type="button" class="hero-3d-card hero-3d-card-1 spotlight-card cursor-hover-trigger" data-project-modal="janiru-toolkit" data-parallax="0.82" data-cursor="PREVIEW" aria-label="Preview Janiru Online Toolkit">
+                    <div class="hero-3d-card-inner">
+                        <div class="hero-3d-thumb hero-3d-thumb-cover">
+                            <img src="1.png" alt="Janiru Online Toolkit preview" loading="eager" decoding="async">
                         </div>
-
-                        <div class="hero-highlights">
-                            <div class="hero-highlight-item">
-                                <i class="fa-solid fa-circle-check"></i>
-                                <span>3+ Years Experience</span>
-                            </div>
-                            <div class="hero-highlight-item">
-                                <i class="fa-solid fa-circle-check"></i>
-                                <span>20+ Digital Products</span>
-                            </div>
-                            <div class="hero-highlight-item">
-                                <i class="fa-solid fa-circle-check"></i>
-                                <span>Web, AI &amp; Desktop Tools</span>
-                            </div>
+                        <div class="hero-3d-meta">
+                            <span class="hero-3d-tag">Web Suite</span>
+                            <strong>Janiru Toolkit</strong>
                         </div>
                     </div>
+                </button>
 
-                    <!-- Right Column: Hero Portrait -->
-                    <div class="hero-right">
-                        <div class="hero-visual-stage cursor-hover-trigger" data-cursor="JANIRU">
-                            <img src="hero-portrait.jpg" alt="Janiru Hansaga — Creative Developer & Digital Architect"
-                                class="hero-portrait" width="768" height="1024" loading="eager" decoding="async">
+                <button type="button" class="hero-3d-card hero-3d-card-2 spotlight-card cursor-hover-trigger" data-project-modal="jh-music" data-parallax="1.12" data-cursor="PREVIEW" aria-label="Preview JH Music">
+                    <div class="hero-3d-card-inner">
+                        <div class="hero-3d-thumb">
+                            <img src="jh-music-icon.png" alt="JH Music preview" loading="eager" decoding="async">
+                        </div>
+                        <div class="hero-3d-meta">
+                            <span class="hero-3d-tag">Android &amp; Win</span>
+                            <strong>JH Music</strong>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="hero-3d-card hero-3d-card-3 spotlight-card cursor-hover-trigger" data-project-modal="novatab-dashboard" data-parallax="0.96" data-cursor="PREVIEW" aria-label="Preview NovaTab Dashboard">
+                    <div class="hero-3d-card-inner">
+                        <div class="hero-3d-thumb">
+                            <img src="novatab-icon.png" alt="NovaTab Dashboard preview" loading="eager" decoding="async">
+                        </div>
+                        <div class="hero-3d-meta">
+                            <span class="hero-3d-tag">Extension</span>
+                            <strong>NovaTab UI</strong>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Layer 3: Central-Right Transparent Cutout Portrait (Exact Proportions, Seamless Bottom Blend) -->
+            <div class="hero-subject-stage" data-parallax="0.95">
+                <div class="hero-subject-inner">
+                    <img src="portfolio-portrait.png"
+                        alt="Janiru Hansaga — Creative Developer & Digital Architect"
+                        class="hero-cutout-portrait"
+                        width="951"
+                        height="1024"
+                        loading="eager"
+                        decoding="async">
+                </div>
+            </div>
+
+            <!-- Atmospheric Bottom Blend Floor (Naturally merges bottom of blazer into obsidian canvas) -->
+            <div class="hero-floor-blend" aria-hidden="true"></div>
+
+            <!-- Layer 4: Foreground Editorial Content, CTAs & Status -->
+            <div class="hero-container hero-cinema-foreground">
+                <div class="hero-left hero-fg-copy">
+                    <span class="hero-label">Creative Developer &amp; Digital Architect</span>
+                    <h1 class="hero-title hero-cinema-title">
+                        <span class="sr-only">Janiru Hansaga — </span>
+                        <span class="line-mask"><span class="line-mask-inner">Building Modern</span></span>
+                        <span class="line-mask"><span class="line-mask-inner hero-accent">Digital Products.</span></span>
+                    </h1>
+                    <p class="hero-desc">
+                        Engineering refined web applications, intelligent AI tools, and high-performance digital
+                        experiences at the intersection of clean technology and minimalist design.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#work" class="btn magnetic-btn cursor-hover-trigger" data-cursor="EXPLORE">View Selected Work <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                        <a href="contact.html" class="btn btn-secondary magnetic-btn cursor-hover-trigger" data-cursor="CONTACT">Get in
+                            Touch <i class="fa-solid fa-paper-plane"></i></a>
+                    </div>
+
+                    <div class="hero-highlights">
+                        <div class="hero-highlight-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>3+ Years Experience</span>
+                        </div>
+                        <div class="hero-highlight-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>20+ Digital Products</span>
+                        </div>
+                        <div class="hero-highlight-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Web, AI &amp; Desktop Tools</span>
                         </div>
                     </div>
                 </div>
+
+                <!-- Floating Liquid Glass Status Pill (Lower-Right Foreground) -->
+                <div class="hero-cinema-status-pill" aria-label="Availability and location">
+                    <span class="hero-chip-status">
+                        <span class="hero-chip-dot" aria-hidden="true"></span>
+                        Janiru Hansaga
+                    </span>
+                    <span class="hero-chip-loc">Colombo, LK</span>
+                </div>
             </div>
+
+            <a href="#creations" class="hero-scroll-indicator cursor-hover-trigger" data-cursor="SCROLL" aria-label="Scroll to My Creations">
+                <span class="scroll-pill" aria-hidden="true"><span class="scroll-dot"></span></span>
+                <span>Scroll</span>
+            </a>
         </section>
 
-        <!-- 02 MY CREATIONS SECTION -->
+        <!-- 02 MY CREATIONS — CINEMATIC MEDIA GALLERY -->
         <section class="creations-section" id="creations">
             <div class="section-container">
                 <div class="creations-header">
-                    <span class="section-tag">Creative Portfolio</span>
+                    <span class="section-tag">01 / Creative Portfolio</span>
                     <h2 class="section-heading">My Creations</h2>
                     <p class="creations-subtitle">
                         A collection of ideas, experiments, and creative work brought to life through technology and imagination.
@@ -99,19 +187,25 @@
             </div>
         </section>
 
-        <!-- 03 ABOUT ME & LEADERSHIP SECTION -->
+        <!-- 03 ABOUT ME — INTERACTIVE STORYTELLING & LEADERSHIP -->
         <section class="about-section" id="about">
             <div class="section-container">
-                <span class="section-tag">Personal Introduction</span>
+                <span class="section-tag">02 / Personal Introduction</span>
                 <h2 class="section-heading">About Me</h2>
 
                 <div class="about-grid">
-                    <!-- Left Side: Existing Personal Portrait -->
-                    <div class="about-visual-box cursor-hover-trigger" data-cursor="JANIRU">
-                        <img src="my about.png" alt="Janiru Hansaga Portrait" class="about-img">
+                    <!-- Left Side: Layered Portrait Presentation -->
+                    <div class="about-visual-box spotlight-card cursor-hover-trigger" data-cursor="JANIRU">
+                        <div class="about-img-clip">
+                            <img src="my about.png" alt="Janiru Hansaga Portrait" class="about-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="about-glass-badge">
+                            <strong>Janiru Hansaga</strong>
+                            <span>Creative Developer</span>
+                        </div>
                     </div>
 
-                    <!-- Right Side: Personal Introduction & Interests -->
+                    <!-- Right Side: Storytelling, Interests & Count-Up Stats -->
                     <div class="about-text-content">
                         <h3 class="about-statement">
                             Blending <span>technology, artificial intelligence, and digital creativity</span> into meaningful digital experiences.
@@ -128,16 +222,16 @@
                         </div>
 
                         <div class="about-stats-grid">
-                            <div class="stat-item cursor-hover-trigger" data-cursor="EXPERIENCE">
-                                <span class="stat-number">03+</span>
+                            <div class="stat-item spotlight-card cursor-hover-trigger" data-cursor="EXPERIENCE">
+                                <span class="stat-number" data-count="03+">03+</span>
                                 <span class="stat-label">Years Experience</span>
                             </div>
-                            <div class="stat-item cursor-hover-trigger" data-cursor="PRODUCTS">
-                                <span class="stat-number">20+</span>
+                            <div class="stat-item spotlight-card cursor-hover-trigger" data-cursor="PRODUCTS">
+                                <span class="stat-number" data-count="20+">20+</span>
                                 <span class="stat-label">Digital Products</span>
                             </div>
-                            <div class="stat-item cursor-hover-trigger" data-cursor="QUALITY">
-                                <span class="stat-number">100%</span>
+                            <div class="stat-item spotlight-card cursor-hover-trigger" data-cursor="QUALITY">
+                                <span class="stat-number" data-count="100%">100%</span>
                                 <span class="stat-label">Dedication</span>
                             </div>
                         </div>
@@ -152,7 +246,7 @@
 
                     <div class="leadership-grid">
                         <!-- Position 01 -->
-                        <article class="leadership-card">
+                        <article class="leadership-card spotlight-card">
                             <div class="leadership-main">
                                 <div class="leadership-icon" aria-hidden="true">
                                     <i class="fa-solid fa-laptop-code"></i>
@@ -166,7 +260,7 @@
                         </article>
 
                         <!-- Position 02 -->
-                        <article class="leadership-card">
+                        <article class="leadership-card spotlight-card">
                             <div class="leadership-main">
                                 <div class="leadership-icon" aria-hidden="true">
                                     <i class="fa-solid fa-pen-nib"></i>
@@ -183,64 +277,124 @@
             </div>
         </section>
 
-        <!-- 03 EXPERTISE / SKILLS SECTION -->
+        <!-- 04 CORE SPECIALIZATIONS — ORGANIC INTERACTIVE GLASS CARDS -->
         <section class="expertise-section" id="expertise">
             <div class="section-container">
-                <span class="section-tag">02 / What I Do</span>
+                <span class="section-tag">03 / What I Do</span>
                 <h2 class="section-heading">Core Specializations</h2>
 
                 <div class="editorial-list">
-                    <div class="editorial-item cursor-hover-trigger" data-cursor="DEVELOP">
-                        <span class="item-num">01</span>
+                    <article class="editorial-item spotlight-card glass-tilt cursor-hover-trigger" data-spec="web" data-cursor="EXPAND" tabindex="0" role="button" aria-expanded="false">
+                        <div class="spec-top-row">
+                            <div class="spec-badge-group">
+                                <span class="spec-icon-orb" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                                <span class="item-num">01</span>
+                            </div>
+                            <span class="item-arrow" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        </div>
                         <div class="item-details">
                             <h3>Web Development &amp; Architecture</h3>
                             <p>Building lightning-fast, responsive web applications using HTML5, modern JavaScript,
                                 component architectures, and clean maintainable APIs.</p>
                         </div>
-                        <span class="item-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </div>
+                        <div class="spec-expandable">
+                            <div class="spec-expandable-inner">
+                                <div class="spec-stack-pills">
+                                    <span>Modern JS / ES6+</span>
+                                    <span>Responsive CSS</span>
+                                    <span>REST &amp; Web APIs</span>
+                                    <span>60 FPS Performance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="editorial-item cursor-hover-trigger" data-cursor="CREATE">
-                        <span class="item-num">02</span>
+                    <article class="editorial-item spotlight-card glass-tilt cursor-hover-trigger" data-spec="creative" data-cursor="EXPAND" tabindex="0" role="button" aria-expanded="false">
+                        <div class="spec-top-row">
+                            <div class="spec-badge-group">
+                                <span class="spec-icon-orb" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                                <span class="item-num">02</span>
+                            </div>
+                            <span class="item-arrow" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        </div>
                         <div class="item-details">
                             <h3>Creative Technology &amp; Interfaces</h3>
                             <p>Crafting interactive digital products, clean responsive layouts, thoughtful
                                 micro-interactions, and high-performance frontend workflows.</p>
                         </div>
-                        <span class="item-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </div>
+                        <div class="spec-expandable">
+                            <div class="spec-expandable-inner">
+                                <div class="spec-stack-pills">
+                                    <span>GSAP Motion</span>
+                                    <span>HTML5 Canvas</span>
+                                    <span>Liquid Glass UI</span>
+                                    <span>Interactive Storytelling</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="editorial-item cursor-hover-trigger" data-cursor="DESIGN">
-                        <span class="item-num">03</span>
+                    <article class="editorial-item spotlight-card glass-tilt cursor-hover-trigger" data-spec="design" data-cursor="EXPAND" tabindex="0" role="button" aria-expanded="false">
+                        <div class="spec-top-row">
+                            <div class="spec-badge-group">
+                                <span class="spec-icon-orb" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                                <span class="item-num">03</span>
+                            </div>
+                            <span class="item-arrow" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        </div>
                         <div class="item-details">
                             <h3>UI/UX &amp; Digital Product Design</h3>
                             <p>Designing minimalist SaaS interfaces, cohesive design systems, fluid typography
                                 scales, and intuitive navigation flows.</p>
                         </div>
-                        <span class="item-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </div>
+                        <div class="spec-expandable">
+                            <div class="spec-expandable-inner">
+                                <div class="spec-stack-pills">
+                                    <span>Design Systems</span>
+                                    <span>Editorial Typography</span>
+                                    <span>Prototyping</span>
+                                    <span>Mobile-First UX</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="editorial-item cursor-hover-trigger" data-cursor="ENGINEER">
-                        <span class="item-num">04</span>
+                    <article class="editorial-item spotlight-card glass-tilt cursor-hover-trigger" data-spec="ai" data-cursor="EXPAND" tabindex="0" role="button" aria-expanded="false">
+                        <div class="spec-top-row">
+                            <div class="spec-badge-group">
+                                <span class="spec-icon-orb" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
+                                <span class="item-num">04</span>
+                            </div>
+                            <span class="item-arrow" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        </div>
                         <div class="item-details">
                             <h3>AI &amp; Machine Learning Integration</h3>
                             <p>Integrating generative AI models, smart media pipelines, automated content generators,
                                 and custom browser tooling scripts.</p>
                         </div>
-                        <span class="item-arrow"><i class="fa-solid fa-arrow-right"></i></span>
-                    </div>
+                        <div class="spec-expandable">
+                            <div class="spec-expandable-inner">
+                                <div class="spec-stack-pills">
+                                    <span>Generative AI</span>
+                                    <span>AI Video Pipelines</span>
+                                    <span>OCR &amp; Automation</span>
+                                    <span>Smart Tooling</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- 04 FEATURED PROJECT SECTION -->
+        <!-- 05 FEATURED PROJECT — CINEMATIC SHOWCASE -->
         <section class="featured-section" id="featured">
             <div class="section-container">
-                <span class="section-tag">03 / Featured Project</span>
+                <span class="section-tag">04 / Featured Project</span>
 
-                <div class="featured-card cursor-hover-trigger" data-cursor="LAUNCH TOOLKIT">
+                <div class="featured-card spotlight-card cursor-hover-trigger" data-cursor="LAUNCH TOOLKIT">
                     <div class="featured-visual">
-                        <img src="1.png" alt="Janiru Online Toolkit Application" class="featured-img">
+                        <img src="1.png" alt="Janiru Online Toolkit Application" class="featured-img" loading="lazy" decoding="async">
                     </div>
                     <div class="featured-info">
                         <span class="featured-badge">Web App / Toolkit</span>
@@ -255,24 +409,28 @@
                             <span>CSS Grid</span>
                             <span>Web API</span>
                         </div>
-                        <a href="https://jhnexustoollk.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">Launch Application <i
-                                class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <div class="featured-actions">
+                            <a href="https://jhnexustoollk.vercel.app/" class="btn magnetic-btn" target="_blank" rel="noopener noreferrer">Launch Application <i
+                                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <button type="button" class="btn btn-secondary" data-project-modal="janiru-toolkit">Project Details <i
+                                    class="fa-solid fa-circle-info"></i></button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 05 SELECTED WORKS SECTION -->
+        <!-- 06 DIGITAL PROJECTS — ASYMMETRIC BENTO GRID -->
         <section class="works-section" id="work">
             <div class="section-container">
-                <span class="section-tag">04 / Selected Work</span>
+                <span class="section-tag">05 / Selected Work</span>
                 <h2 class="section-heading">Crafted Digital Projects</h2>
 
-                <div class="works-grid">
-                    <!-- Project 01 -->
-                    <div class="work-card cursor-hover-trigger" data-cursor="VIEW SUITE">
+                <div class="works-grid bento-grid">
+                    <!-- Project 01 (Wide Bento) -->
+                    <article class="work-card bento-span-7 bento-card-wide spotlight-card glass-tilt cursor-hover-trigger" data-cursor="VIEW SUITE">
                         <div class="work-img-wrapper">
-                            <img src="icon.png" alt="JHP Capture Suite" class="work-img">
+                            <img src="icon.png" alt="JHP Capture Suite" class="work-img" loading="lazy" decoding="async">
                         </div>
                         <div class="work-details">
                             <span class="work-num">Project 01</span>
@@ -284,15 +442,20 @@
                                 <span>Electron</span>
                                 <span>Media API</span>
                             </div>
-                            <a href="download.html" class="work-link">Download Suite <i
-                                    class="fa-solid fa-arrow-right"></i></a>
+                            <div class="work-card-actions">
+                                <a href="download.html" class="work-link">Download Suite <i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                                <button type="button" class="work-preview-btn" data-project-modal="jhp-capture">
+                                    <i class="fa-solid fa-eye" aria-hidden="true"></i> Details
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Project 02 -->
-                    <div class="work-card cursor-hover-trigger" data-cursor="VIEW VAULT">
+                    <!-- Project 02 (Compact Bento) -->
+                    <article class="work-card bento-span-5 spotlight-card glass-tilt cursor-hover-trigger" data-cursor="VIEW VAULT">
                         <div class="work-img-wrapper">
-                            <img src="safebox.png" alt="SafeBox Security Vault" class="work-img">
+                            <img src="safebox.png" alt="SafeBox Security Vault" class="work-img" loading="lazy" decoding="async">
                         </div>
                         <div class="work-details">
                             <span class="work-num">Project 02</span>
@@ -304,97 +467,166 @@
                                 <span>Encryption</span>
                                 <span>Offline Vault</span>
                             </div>
-                            <a href="download.html" class="work-link">Download Vault <i
-                                    class="fa-solid fa-arrow-right"></i></a>
+                            <div class="work-card-actions">
+                                <a href="download.html" class="work-link">Download Vault <i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                                <button type="button" class="work-preview-btn" data-project-modal="safebox-vault">
+                                    <i class="fa-solid fa-eye" aria-hidden="true"></i> Details
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- Project 03 (Compact Bento — JH Music) -->
+                    <article class="work-card bento-span-5 spotlight-card glass-tilt cursor-hover-trigger" data-cursor="LISTEN">
+                        <div class="work-img-wrapper">
+                            <img src="jh-music-icon.png" alt="JH Music App" class="work-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="work-details">
+                            <span class="work-num">Project 03</span>
+                            <h3>JH Music</h3>
+                            <p>Cross-platform Android &amp; Windows music player featuring ad-free streaming and free
+                                uninterrupted background playback.</p>
+                            <div class="work-tags">
+                                <span>Android APK</span>
+                                <span>Windows App</span>
+                                <span>Free Background Play</span>
+                            </div>
+                            <div class="work-card-actions">
+                                <a href="download.html" class="work-link">Download App <i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                                <button type="button" class="work-preview-btn" data-project-modal="jh-music">
+                                    <i class="fa-solid fa-eye" aria-hidden="true"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 04 (Wide Bento — NovaTab Dashboard) -->
+                    <article class="work-card bento-span-7 bento-card-wide spotlight-card glass-tilt cursor-hover-trigger" data-cursor="EXPLORE">
+                        <div class="work-img-wrapper">
+                            <img src="novatab-icon.png" alt="NovaTab Dashboard" class="work-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="work-details">
+                            <span class="work-num">Project 04</span>
+                            <h3>NovaTab Dashboard</h3>
+                            <p>Sleek customizable glassmorphic new-tab productivity dashboard with live wallpapers,
+                                modular widgets, and instant app shortcuts.</p>
+                            <div class="work-tags">
+                                <span>Web Extension</span>
+                                <span>Glassmorphism</span>
+                                <span>Productivity</span>
+                            </div>
+                            <div class="work-card-actions">
+                                <a href="https://janiruhansaga.github.io/Novatab.lk/" target="_blank" rel="noopener noreferrer" class="work-link">Explore NovaTab <i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <button type="button" class="work-preview-btn" data-project-modal="novatab-dashboard">
+                                    <i class="fa-solid fa-eye" aria-hidden="true"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- 06 ACADEMIC JOURNEY SECTION -->
+        <!-- 07 EDUCATION & MILESTONES — SCROLL-DRIVEN TIMELINE -->
         <section class="education-section" id="education">
             <div class="section-container">
-                <span class="section-tag">05 / Academic Journey</span>
+                <span class="section-tag">06 / Academic Journey</span>
                 <h2 class="section-heading">Education &amp; Milestones</h2>
 
-                <div class="edu-container">
-                    <div class="edu-box cursor-hover-trigger" data-cursor="2012-2018">
-                        <div class="edu-img">
-                            <img src="images.png" alt="Dharmasoka College Crest">
-                        </div>
-                        <div class="edu-content">
-                            <span class="edu-date">2012 &mdash; 2018</span>
-                            <h3>Dharmasoka College</h3>
-                            <p>Primary Education (Grade 1 to 5). Foundation in logic, mathematics, and early technology
-                                exploration.</p>
-                        </div>
+                <div class="edu-timeline">
+                    <div class="edu-timeline-track" aria-hidden="true">
+                        <div class="edu-timeline-progress"></div>
                     </div>
 
-                    <div class="edu-box cursor-hover-trigger" data-cursor="2019-2025">
-                        <div class="edu-img">
-                            <img src="President's_College_Maharagama_Crest.png" alt="President's College Crest">
+                    <div class="edu-container">
+                        <div class="edu-box spotlight-card cursor-hover-trigger" data-cursor="2012-2018">
+                            <div class="edu-img">
+                                <img src="images.png" alt="Dharmasoka College Crest" loading="lazy" decoding="async">
+                            </div>
+                            <div class="edu-content">
+                                <span class="edu-date">2012 &mdash; 2018</span>
+                                <h3>Dharmasoka College</h3>
+                                <p>Primary Education (Grade 1 to 5). Foundation in logic, mathematics, and early technology
+                                    exploration.</p>
+                            </div>
                         </div>
-                        <div class="edu-content">
-                            <span class="edu-date">2019 &mdash; 2025</span>
-                            <h3>President's College</h3>
-                            <p>Secondary Education (Grade 6 to 11). Advanced ICT studies, web programming, and creative
-                                multimedia projects.</p>
-                        </div>
-                    </div>
 
-                    <div class="edu-box cursor-hover-trigger" data-cursor="2025-PRESENT">
-                        <div class="edu-img">
-                            <img src="Crest_of_Nalanda_College.png" alt="Nalanda College Crest">
+                        <div class="edu-box spotlight-card cursor-hover-trigger" data-cursor="2019-2025">
+                            <div class="edu-img">
+                                <img src="President's_College_Maharagama_Crest.png" alt="President's College Crest" loading="lazy" decoding="async">
+                            </div>
+                            <div class="edu-content">
+                                <span class="edu-date">2019 &mdash; 2025</span>
+                                <h3>President's College</h3>
+                                <p>Secondary Education (Grade 6 to 11). Advanced ICT studies, web programming, and creative
+                                    multimedia projects.</p>
+                            </div>
                         </div>
-                        <div class="edu-content">
-                            <span class="edu-date">2025 &mdash; Present</span>
-                            <h3>Nalanda College</h3>
-                            <p>Currently pursuing G.C.E. Advanced Level in Commerce Stream, combining business strategy
-                                with software innovation.</p>
+
+                        <div class="edu-box spotlight-card cursor-hover-trigger" data-cursor="2025-PRESENT">
+                            <div class="edu-img">
+                                <img src="Crest_of_Nalanda_College.png" alt="Nalanda College Crest" loading="lazy" decoding="async">
+                            </div>
+                            <div class="edu-content">
+                                <span class="edu-date">2025 &mdash; Present</span>
+                                <h3>Nalanda College</h3>
+                                <p>Currently pursuing G.C.E. Advanced Level in Commerce Stream, combining business strategy
+                                    with software innovation.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 07 PERSONAL PHILOSOPHY STATEMENT SECTION -->
+        <!-- 08 PERSONAL PHILOSOPHY STATEMENT SECTION (WITH ICE-RINK HOCKEY OVERLAY) -->
         <section class="philosophy-section" id="philosophy">
             <div class="section-container">
-                <span class="section-tag">06 / Philosophy</span>
-                <div class="statement-wrapper">
+                <span class="section-tag">07 / Philosophy</span>
+                <div class="statement-wrapper spotlight-card">
                     <h2 class="statement-line">I don&rsquo;t just build websites.</h2>
                     <h2 class="statement-line highlight-line">I engineer experiences.</h2>
                 </div>
             </div>
         </section>
 
-        <!-- 08 CONTACT SECTION -->
+        <!-- 09 CONTACT SECTION -->
         <section class="contact-section contact-section-cta" id="contact">
             <div class="section-container">
-                <span class="section-tag">07 / Get in Touch</span>
-                <h2 class="contact-title">Let&rsquo;s build something extraordinary.</h2>
-                <p class="contact-subtitle">Have an exciting project, creative concept, or technical
-                    collaboration in mind? Reach out and let&rsquo;s bring it to life.</p>
+                <div class="contact-cta-shell spotlight-card">
+                    <span class="section-tag">08 / Get in Touch</span>
+                    <h2 class="contact-title">Let&rsquo;s build something extraordinary.</h2>
+                    <p class="contact-subtitle">Have an exciting project, creative concept, or technical
+                        collaboration in mind? Reach out and let&rsquo;s bring it to life.</p>
 
-                <div class="contact-actions">
-                    <a href="contact.html" class="btn cursor-hover-trigger" data-cursor="SEND">Send Message <i
-                            class="fa-solid fa-paper-plane"></i></a>
-                    <a href="https://whatsapp.com/channel/0029VbBx2Y75kg7DlgHl8109"
-                        class="btn btn-secondary cursor-hover-trigger" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP">Join
-                        Channel <i class="fa-brands fa-whatsapp"></i></a>
+                    <div class="contact-actions">
+                        <a href="contact.html" class="btn magnetic-btn cursor-hover-trigger" data-cursor="SEND">Send Message <i
+                                class="fa-solid fa-paper-plane"></i></a>
+                        <a href="https://whatsapp.com/channel/0029VbBx2Y75kg7DlgHl8109"
+                            class="btn btn-secondary magnetic-btn cursor-hover-trigger" target="_blank" rel="noopener noreferrer" data-cursor="WHATSAPP">Join
+                            Channel <i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- Motion Libraries (GSAP + ScrollTrigger) -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
         <script src="creations.js"></script>
         <script src="music.js"></script>
         <script src="hero-animation.js"></script>
+        <script src="motion-engine.js"></script>
     </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
     <script src="components.js"></script>
     <script src="christmas.js"></script>
+    <script src="ice-hockey.js"></script>
 </body>
 
 </html>
