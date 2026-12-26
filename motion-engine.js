@@ -46,7 +46,7 @@
         "jhp-capture": {
             badge: "Desktop Suite • Electron",
             title: "JHP Capture Suite",
-            image: "icon.png",
+            image: "jhcaptuer-icon.png",
             cover: false,
             description:
                 "High-efficiency desktop application for screen recording, crisp snapshot capture, and streamlined local media export workflows.",
