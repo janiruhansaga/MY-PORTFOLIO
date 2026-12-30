@@ -15,6 +15,16 @@
     transition: opacity 0.45s ease;
 }
 
+/* Mounted directly inside #hero so fireworks render BEHIND the portrait cutout (z-index: 3)
+   and foreground hero copy (z-index: 5), while glowing above the hero video & backdrop (z-index: 0-1) */
+#newyear-canvas.is-hero-behind {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
 body.newyear-off #newyear-canvas,
 body.newyear-off #newyear-lights,
 body.newyear-off #newyear-glow-floor,

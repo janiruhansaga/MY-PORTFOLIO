@@ -56,27 +56,46 @@
         const canvas = document.createElement('canvas');
         canvas.id = 'newyear-canvas';
         canvas.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(canvas);
+
+        // On pages with the layered portrait hero, mount the fireworks canvas
+        // INSIDE #hero behind the portrait cutout (z-index: 3) and foreground copy (z-index: 5)
+        const heroEl = document.querySelector('#hero.hero-portrait-cinema');
+        const isHeroBehind = Boolean(heroEl);
+
+        if (isHeroBehind) {
+            canvas.classList.add('is-hero-behind');
+            const floatCards = heroEl.querySelector('.hero-float-projects');
+            const subjectStage = heroEl.querySelector('.hero-subject-stage');
+            if (floatCards) {
+                heroEl.insertBefore(canvas, floatCards);
+            } else if (subjectStage) {
+                heroEl.insertBefore(canvas, subjectStage);
+            } else {
+                heroEl.appendChild(canvas);
+            }
+        } else {
+            document.body.appendChild(canvas);
+        }
         const ctx = canvas.getContext('2d');
 
         const toggleBtn = createToggleButton(enabled);
         document.body.appendChild(toggleBtn);
 
-        // Viewport & DPR
-        let width = window.innerWidth;
-        let height = window.innerHeight;
+        // Viewport / hero stage & DPR
+        let width = isHeroBehind ? (heroEl.clientWidth || window.innerWidth) : window.innerWidth;
+        let height = isHeroBehind ? (heroEl.clientHeight || window.innerHeight) : window.innerHeight;
         let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         function resizeCanvas() {
-            width = window.innerWidth;
-            height = window.innerHeight;
+            width = isHeroBehind ? Math.max(320, heroEl.clientWidth || window.innerWidth) : window.innerWidth;
+            height = isHeroBehind ? Math.max(320, heroEl.clientHeight || window.innerHeight) : window.innerHeight;
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.floor(width * dpr);
             canvas.height = Math.floor(height * dpr);
             canvas.style.width = width + 'px';
             canvas.style.height = height + 'px';
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            rebuildCelebrationLights(lightsEl, width);
+            rebuildCelebrationLights(lightsEl, window.innerWidth);
             syncAmbientGlitter();
         }
 
@@ -391,7 +410,7 @@
             const points = [];
 
             const step = width < 520 ? 4 : width < 960 ? 5 : 6;
-            const offsetTop = Math.max(66, height * 0.10);
+            const offsetTop = isHeroBehind ? Math.max(58, height * 0.08) : Math.max(66, height * 0.10);
 
             for (let y = 0; y < off.height; y += step) {
                 for (let x = 0; x < off.width; x += step) {
@@ -905,6 +924,10 @@
         });
 
         window.addEventListener('resize', resizeCanvas, { passive: true });
+        if (isHeroBehind && typeof ResizeObserver !== 'undefined') {
+            const heroResizeObserver = new ResizeObserver(() => resizeCanvas());
+            heroResizeObserver.observe(heroEl);
+        }
 
         resizeCanvas();
         if (enabled && !reducedMotion) {
