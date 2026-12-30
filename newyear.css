@@ -1,0 +1,236 @@
+/* ==========================================================================
+   NEW YEAR 2027 — CINEMATIC FIREWORKS & CELEBRATION LAYER
+   Designed to harmonize with Janiru Hansaga's dark minimalist portfolio
+   ========================================================================== */
+
+/* Full-viewport high-DPI canvas for fireworks & "Happy New Year 2027" bursts */
+#newyear-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1500;
+    display: block;
+    transition: opacity 0.45s ease;
+}
+
+body.newyear-off #newyear-canvas,
+body.newyear-off #newyear-lights,
+body.newyear-off #newyear-glow-floor,
+body.video-modal-open #newyear-canvas {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* ==========================================================================
+   DELICATE TOP CHAMPAGNE & GOLD CELEBRATION LIGHTS
+   ========================================================================== */
+#newyear-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    pointer-events: none;
+    z-index: 995;
+    overflow: hidden;
+    transition: opacity 0.45s ease;
+}
+
+.newyear-wire-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    display: block;
+}
+
+.newyear-bulb-wrap {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: nyBulbSway 5.2s ease-in-out infinite;
+}
+
+.newyear-bulb-socket {
+    width: 4px;
+    height: 4px;
+    border-radius: 2px 2px 1px 1px;
+    background: rgba(148, 163, 184, 0.55);
+    margin-bottom: -1px;
+}
+
+.newyear-bulb {
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    position: relative;
+    animation: nyTwinkle var(--twinkle-dur, 2.4s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+}
+
+.newyear-bulb.bulb-champagne {
+    background: radial-gradient(circle at 40% 35%, #FFFFFF, #FEF08A 62%, #D97706 100%);
+    box-shadow: 0 2px 10px rgba(254, 240, 138, 0.65), 0 0 18px rgba(251, 191, 36, 0.4);
+}
+
+.newyear-bulb.bulb-gold {
+    background: radial-gradient(circle at 40% 35%, #FFFBEB, #FBBF24 65%, #B45309 100%);
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.62), 0 0 18px rgba(245, 158, 11, 0.38);
+}
+
+.newyear-bulb.bulb-silver {
+    background: radial-gradient(circle at 40% 35%, #FFFFFF, #E2E8F0 65%, #94A3B8 100%);
+    box-shadow: 0 2px 9px rgba(226, 232, 240, 0.6), 0 0 16px rgba(148, 163, 184, 0.32);
+}
+
+.newyear-bulb.bulb-cyan {
+    background: radial-gradient(circle at 40% 35%, #F0F9FF, #7DD3FC 68%, #0284C7 100%);
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.55), 0 0 16px rgba(56, 189, 248, 0.3);
+}
+
+@keyframes nyTwinkle {
+    0%, 100% {
+        opacity: 1;
+        filter: brightness(1.18);
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.48;
+        filter: brightness(0.8);
+        transform: scale(0.9);
+    }
+}
+
+@keyframes nyBulbSway {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+/* ==========================================================================
+   SUBTLE GOLDEN MIDNIGHT FLOOR GLOW
+   ========================================================================== */
+#newyear-glow-floor {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 78px;
+    pointer-events: none;
+    z-index: 880;
+    background: linear-gradient(
+        to top,
+        rgba(251, 191, 36, 0.14) 0%,
+        rgba(245, 158, 11, 0.06) 42%,
+        rgba(139, 92, 246, 0.04) 72%,
+        rgba(7, 9, 15, 0) 100%
+    );
+    transition: opacity 0.45s ease;
+}
+
+/* ==========================================================================
+   SUBTLE GOLD CELEBRATION ACCENT ON LIQUID GLASS NAVBAR
+   ========================================================================== */
+body:not(.newyear-off) #global-nav {
+    box-shadow:
+        0 18px 44px -10px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(254, 243, 199, 0.28),
+        0 0 0 1px rgba(251, 191, 36, 0.16);
+}
+
+/* ==========================================================================
+   FLOATING NEW YEAR 2027 TOGGLE BUTTON (HARMONIZED WITH MUSIC BUTTON)
+   ========================================================================== */
+.newyear-toggle-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(16, 20, 32, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #FBBF24;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 950;
+    box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                color 0.25s ease;
+}
+
+.newyear-toggle-btn:hover {
+    transform: translateY(-2px) scale(1.06);
+    border-color: #FBBF24;
+    box-shadow: 0 10px 26px -4px rgba(251, 191, 36, 0.35);
+}
+
+.newyear-toggle-btn i {
+    font-size: 16px;
+    transition: transform 0.35s ease;
+}
+
+.newyear-toggle-btn.is-active {
+    background: linear-gradient(135deg, #D97706 0%, #B45309 50%, #78350F 100%);
+    border-color: #FDE047;
+    color: #FFFBEB;
+    box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.5), 0 0 0 3px rgba(253, 224, 71, 0.25);
+}
+
+.newyear-toggle-btn.is-active:hover {
+    box-shadow: 0 10px 28px -4px rgba(251, 191, 36, 0.62), 0 0 0 4px rgba(253, 224, 71, 0.34);
+}
+
+.newyear-toggle-btn.is-active i {
+    animation: nySparkPulse 2.8s ease-in-out infinite;
+}
+
+.newyear-toggle-btn:not(.is-active) {
+    color: #64748B;
+}
+
+@keyframes nySparkPulse {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.12) rotate(8deg);
+    }
+}
+
+@media (max-width: 768px) {
+    #newyear-lights {
+        height: 22px;
+    }
+
+    .newyear-toggle-btn {
+        bottom: 76px;
+        right: 18px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .newyear-bulb,
+    .newyear-bulb-wrap,
+    .newyear-toggle-btn.is-active i {
+        animation: none !important;
+    }
+}

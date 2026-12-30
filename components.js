@@ -2,7 +2,7 @@ const navbarHTML = `
     <header id="global-nav-wrap">
         <nav id="global-nav" aria-label="Primary Navigation">
             <a href="index.html" class="logo magnetic-btn cursor-hover-trigger" data-cursor="HOME">
-                <img src="jh-logo.png" alt="JH Logo" class="logo-mark-img" width="40" height="40" decoding="async">
+                <img src="favicon.png" alt="JH Logo" class="logo-mark-img" width="40" height="40" decoding="async">
                 <span class="logo-text">Janiru Hansaga</span>
             </a>
 
@@ -37,7 +37,7 @@ const footerHTML = `
             <div class="footer-top">
                 <div class="footer-brand">
                     <a href="index.html" class="footer-logo">
-                        <img src="jh-logo.png" alt="JH Logo" class="logo-mark-img" width="42" height="42" decoding="async">
+                        <img src="favicon.png" alt="JH Logo" class="logo-mark-img" width="42" height="42" decoding="async">
                         <span>Janiru Hansaga</span>
                     </a>
                     <p>Engineering refined digital experiences, interactive web applications, and scalable software architectures.</p>
@@ -118,17 +118,17 @@ document.addEventListener("DOMContentLoaded", () => {
         document.head.appendChild(link);
     }
 
-    // Load site-wide Christmas Vibe (snowfall, fairy lights & Santa sleigh)
-    if (!document.querySelector('link[href="christmas.css"]')) {
-        const xmasCss = document.createElement('link');
-        xmasCss.rel = 'stylesheet';
-        xmasCss.href = 'christmas.css';
-        document.head.appendChild(xmasCss);
+    // Load site-wide New Year 2027 fireworks & "Happy New Year 2027" celebration layer
+    if (!document.querySelector('link[href="newyear.css"]')) {
+        const nyCss = document.createElement('link');
+        nyCss.rel = 'stylesheet';
+        nyCss.href = 'newyear.css';
+        document.head.appendChild(nyCss);
     }
-    if (!document.querySelector('script[src="christmas.js"]') && !window.__christmasVibeInitialized) {
-        const xmasScript = document.createElement('script');
-        xmasScript.src = 'christmas.js';
-        document.body.appendChild(xmasScript);
+    if (!document.querySelector('script[src="newyear.js"]') && !window.__newYearVibeInitialized) {
+        const nyScript = document.createElement('script');
+        nyScript.src = 'newyear.js';
+        document.body.appendChild(nyScript);
     }
 
     const legacyNav = document.querySelector('body > .navbar, main > .navbar');
